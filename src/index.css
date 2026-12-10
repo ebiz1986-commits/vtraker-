@@ -331,7 +331,7 @@ body.light-theme .label {
 body.light-theme .glass-card {
   /* cleaner, more transparent fill so the glass reads crisp, not milky */
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.46), rgba(255,255,255,0.24)) padding-box,
+    linear-gradient(180deg, rgba(255,255,255,0.34), rgba(255,255,255,0.15)) padding-box,
     /* bright rim the whole way round (refraction edge of a bubble) */
     linear-gradient(135deg,
       rgba(255,255,255,1) 0%,   rgba(255,255,255,0.65) 24%,
@@ -385,7 +385,7 @@ body.light-theme .glass-card::after {
 /* Instant-allocator / booking card — light 3D glass with blue-tinted rim */
 body.light-theme .booking-card-attractive {
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.48), rgba(235,243,255,0.28)) padding-box,
+    linear-gradient(180deg, rgba(255,255,255,0.36), rgba(235,243,255,0.18)) padding-box,
     linear-gradient(135deg,
       rgba(255,255,255,1) 0%, rgba(255,255,255,0.6) 24%,
       rgba(150,185,255,0.40) 50%, rgba(255,255,255,0.7) 76%,
@@ -407,11 +407,13 @@ body.light-theme .booking-card-attractive {
 body.light-theme .input-field,
 body.light-theme select {
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.55)) padding-box,
+    linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,255,255,0.42)) padding-box,
     linear-gradient(160deg, #fff, rgba(255,255,255,0.3) 50%, rgba(150,185,255,0.4)) border-box !important;
   backdrop-filter: blur(16px) saturate(140%) !important;
   -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
   border: 1.5px solid transparent !important;
+  border-radius: 9999px !important;        /* pill well */
+  padding: 14px 22px !important;
   color: #1e2a44 !important;
   font-weight: 600 !important;
   box-shadow:
@@ -446,6 +448,7 @@ body.light-theme .btn-primary {
       rgba(255,255,255,0) 60%, rgba(190,215,255,0.7)) border-box !important;
   color: #ffffff !important;
   border: 1.5px solid transparent !important;
+  border-radius: 9999px !important;        /* pill button */
   font-weight: 800 !important;
   box-shadow:
     inset 0 2px 1px   rgba(255,255,255,0.90),
@@ -524,6 +527,7 @@ body.light-theme .bg-blue-500\/5 {
 /* Dynamic badges and status fields */
 body.light-theme .status-badge {
   border: 2px solid currentColor !important;
+  border-radius: 9999px !important;        /* pill badge */
   font-weight: 800 !important;
 }
 
