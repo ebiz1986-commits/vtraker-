@@ -213,10 +213,19 @@ export default function LandingPage() {
         <motion.div
           animate={shake ? { x: [-10, 10, -8, 8, -5, 5, 0] } : {}}
           transition={{ duration: 0.5 }}
-          className="w-full rounded-[28px] sm:rounded-[32px] p-6 min-[410px]:p-9 relative overflow-hidden bg-[#0b1526]/90 border border-white/10 backdrop-blur-2xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.9)]"
+          className="w-full rounded-[28px] sm:rounded-[32px] p-6 min-[410px]:p-9 relative overflow-hidden bg-white/[0.06] border border-white/20 backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),inset_0_-1px_2px_rgba(0,0,0,0.25),0_30px_60px_-15px_rgba(0,0,0,0.9)]"
         >
+          {/* Liquid-glass diagonal sheen */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-[inherit]"
+            style={{
+              background:
+                'linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.04) 36%, rgba(255,255,255,0) 58%)',
+            }}
+          />
           {/* Top accent line */}
-          <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-sky-400 to-transparent" />
+          <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-sky-400 to-transparent z-10" />
 
           <form onSubmit={handlePinLogin} className="flex flex-col gap-6 relative z-10">
             {/* Brand header */}
@@ -256,10 +265,10 @@ export default function LandingPage() {
 
               <div
                 onClick={handleContainerClick}
-                className={`relative rounded-2xl px-7 py-5 flex justify-between items-center w-full max-w-[300px] mx-auto cursor-text transition-all duration-300 bg-[#060c18] border ${
+                className={`relative rounded-2xl px-7 py-5 flex justify-between items-center w-full max-w-[300px] mx-auto cursor-text transition-all duration-300 bg-white/[0.04] backdrop-blur-xl border ${
                   isFocused
-                    ? 'border-sky-400 shadow-[0_0_0_3px_rgba(56,189,248,0.15)]'
-                    : 'border-white/10'
+                    ? 'border-sky-400 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),inset_0_2px_6px_rgba(0,0,0,0.35),0_0_0_3px_rgba(56,189,248,0.18)]'
+                    : 'border-white/15 shadow-[inset_0_1px_1px_rgba(255,255,255,0.25),inset_0_2px_6px_rgba(0,0,0,0.35)]'
                 }`}
               >
                 {Array.from({ length: 6 }).map((_, i) => {
