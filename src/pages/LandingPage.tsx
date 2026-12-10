@@ -158,6 +158,36 @@ export default function LandingPage() {
           100% { transform: translateX(250%) skewX(-15deg); }
         }
         .sg-shimmer { animation: sg-shimmer 2.8s infinite ease-in-out; }
+        @keyframes sg-float {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-7px); }
+        }
+        .sg-float { animation: sg-float 7s ease-in-out infinite; }
+        /* Convex bubble sheen that sits on top of glass surfaces */
+        .sg-bubble-sheen::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          pointer-events: none;
+          background:
+            radial-gradient(130% 80% at 50% -12%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.35) 22%, rgba(255,255,255,0) 46%),
+            radial-gradient(90% 55% at 50% 118%, rgba(120,150,210,0.22) 0%, rgba(120,150,210,0) 55%);
+          mix-blend-mode: screen;
+        }
+        /* Tiny specular hotspot — the glass "catch light" */
+        .sg-hotspot::after {
+          content: '';
+          position: absolute;
+          top: 7%;
+          left: 14%;
+          width: 34%;
+          height: 20%;
+          border-radius: 50%;
+          pointer-events: none;
+          background: radial-gradient(closest-side, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%);
+          filter: blur(2px);
+        }
       `}</style>
 
       {/* Success flash overlay */}
@@ -212,23 +242,44 @@ export default function LandingPage() {
         <motion.div
           animate={shake ? { x: [-10, 10, -8, 8, -5, 5, 0] } : {}}
           transition={{ duration: 0.5 }}
-          className="w-full rounded-[28px] sm:rounded-[32px] p-6 min-[410px]:p-9 relative overflow-hidden backdrop-blur-2xl backdrop-saturate-200"
+          className="sg-float sg-bubble-sheen w-full rounded-[34px] sm:rounded-[40px] p-6 min-[410px]:p-9 relative overflow-hidden backdrop-blur-2xl backdrop-saturate-200"
           style={{
             border: '1.5px solid transparent',
             background:
-              'linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,255,255,0.42)) padding-box, ' +
+              'radial-gradient(150% 120% at 50% -20%, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.52) 34%, rgba(238,244,255,0.40) 66%, rgba(214,226,248,0.46) 100%) padding-box, ' +
               'linear-gradient(140deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0.45) 20%, rgba(255,255,255,0.1) 46%, rgba(255,255,255,0) 58%, rgba(150,185,255,0.55) 82%, rgba(255,255,255,0.95) 100%) border-box',
             boxShadow:
-              'inset 0 2px 2px rgba(255,255,255,1), inset 0 16px 30px rgba(255,255,255,0.55), inset 0 -16px 36px rgba(120,145,190,0.30), inset 0 -2px 2px rgba(255,255,255,0.6), 0 28px 62px rgba(90,120,170,0.28), 0 10px 22px rgba(90,120,170,0.16)',
+              // top-inner highlight (light coming from above) + deep bottom self-shadow => convex ball
+              'inset 0 3px 2px rgba(255,255,255,1), inset 0 26px 40px rgba(255,255,255,0.75), inset 0 -34px 54px rgba(96,124,178,0.34), inset 0 -3px 3px rgba(255,255,255,0.65), inset 14px 0 36px rgba(255,255,255,0.28), inset -14px 0 36px rgba(110,140,196,0.20), ' +
+              // drop shadow + colored ground glow to make the bubble float
+              '0 44px 80px rgba(70,100,160,0.34), 0 18px 34px rgba(70,100,160,0.20), 0 2px 6px rgba(70,100,160,0.12)',
           }}
         >
+          {/* Convex rim refraction — thin bright ring hugging the edge */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-[inherit]"
+            style={{
+              boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.65), inset 0 0 22px 2px rgba(255,255,255,0.45)',
+            }}
+          />
           {/* Cave-glass diagonal gloss streak */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 rounded-[inherit]"
             style={{
               background:
-                'linear-gradient(135deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.05) 32%, rgba(255,255,255,0) 52%)',
+                'linear-gradient(135deg, rgba(255,255,255,0.40) 0%, rgba(255,255,255,0.08) 30%, rgba(255,255,255,0) 50%)',
+            }}
+          />
+          {/* Upper glass dome highlight — the big soft reflection of a bubble */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-[22%] left-[6%] right-[6%] h-[55%] rounded-[50%]"
+            style={{
+              background:
+                'radial-gradient(60% 100% at 50% 100%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.30) 40%, rgba(255,255,255,0) 72%)',
+              filter: 'blur(4px)',
             }}
           />
           {/* Top accent line */}
@@ -237,7 +288,13 @@ export default function LandingPage() {
           <form onSubmit={handlePinLogin} className="flex flex-col gap-6 relative z-10">
             {/* Brand header */}
             <div className="flex flex-col items-center text-center">
-              <div className="rounded-2xl bg-white px-5 py-3.5 shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
+              <div
+                className="sg-bubble-sheen relative rounded-[22px] bg-white px-5 py-3.5 overflow-hidden"
+                style={{
+                  boxShadow:
+                    'inset 0 2px 2px rgba(255,255,255,1), inset 0 -8px 16px rgba(120,145,190,0.18), 0 14px 30px rgba(60,90,150,0.28), 0 4px 10px rgba(60,90,150,0.18)',
+                }}
+              >
                 <img
                   src="/sanken-gen-logo.png"
                   alt="Sanken Gen"
@@ -272,11 +329,16 @@ export default function LandingPage() {
 
               <div
                 onClick={handleContainerClick}
-                className={`relative rounded-2xl px-7 py-5 flex justify-between items-center w-full max-w-[300px] mx-auto cursor-text transition-all duration-300 bg-white/60 backdrop-blur-xl border ${
-                  isFocused
-                    ? 'border-sky-400 shadow-[inset_0_3px_7px_rgba(120,145,190,0.32),inset_0_1px_1px_rgba(255,255,255,0.9),0_0_0_3px_rgba(47,107,255,0.18)]'
-                    : 'border-white/80 shadow-[inset_0_3px_7px_rgba(120,145,190,0.28),inset_0_1px_1px_rgba(255,255,255,0.9)]'
+                className={`sg-bubble-sheen relative rounded-[22px] px-7 py-5 flex justify-between items-center w-full max-w-[300px] mx-auto cursor-text transition-all duration-300 backdrop-blur-xl border overflow-hidden ${
+                  isFocused ? 'border-sky-400/90' : 'border-white/80'
                 }`}
+                style={{
+                  background:
+                    'radial-gradient(130% 130% at 50% -30%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.55) 45%, rgba(230,239,255,0.55) 100%)',
+                  boxShadow: isFocused
+                    ? 'inset 0 2px 2px rgba(255,255,255,1), inset 0 -10px 20px rgba(96,124,178,0.28), inset 0 10px 18px rgba(255,255,255,0.7), 0 0 0 3px rgba(47,107,255,0.18), 0 8px 18px rgba(70,100,160,0.18)'
+                    : 'inset 0 2px 2px rgba(255,255,255,1), inset 0 -10px 20px rgba(96,124,178,0.24), inset 0 10px 18px rgba(255,255,255,0.7), 0 8px 18px rgba(70,100,160,0.14)',
+                }}
               >
                 {Array.from({ length: 6 }).map((_, i) => {
                   const hasDigit = pin.length > i;
@@ -284,13 +346,23 @@ export default function LandingPage() {
                   return (
                     <div
                       key={i}
-                      className={`w-3.5 h-3.5 rounded-full transition-all duration-200 ${
+                      className={`relative w-4 h-4 rounded-full transition-all duration-200 ${
                         hasDigit
-                          ? 'bg-gradient-to-b from-sky-400 to-blue-600 shadow-[0_0_10px_rgba(47,107,255,0.5)]'
+                          ? 'sg-hotspot'
                           : isNext
                             ? 'border-2 border-sky-500'
                             : 'border-2 border-slate-400/50'
                       }`}
+                      style={
+                        hasDigit
+                          ? {
+                              background:
+                                'radial-gradient(120% 120% at 35% 25%, #bfe0ff 0%, #4ea3ff 42%, #1d5fe0 100%)',
+                              boxShadow:
+                                'inset 0 -1.5px 2px rgba(10,40,110,0.55), inset 0 1.5px 1px rgba(255,255,255,0.9), 0 2px 5px rgba(29,95,224,0.55), 0 0 10px rgba(47,107,255,0.45)',
+                            }
+                          : undefined
+                      }
                     />
                   );
                 })}
@@ -328,9 +400,21 @@ export default function LandingPage() {
               whileTap={{ scale: 0.985 }}
               type="submit"
               disabled={isLoggingIn || pin.length < 6}
-              className="relative w-full py-4 px-6 rounded-2xl font-bold text-sm uppercase tracking-[0.14em] text-white transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed group overflow-hidden whitespace-nowrap bg-gradient-to-b from-sky-500 to-blue-700 border border-sky-400/40 shadow-[0_8px_24px_rgba(37,99,235,0.35)]"
+              className="sg-bubble-sheen relative w-full py-4 px-6 rounded-full font-bold text-sm uppercase tracking-[0.14em] text-white transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed group overflow-hidden whitespace-nowrap border border-sky-300/50"
+              style={{
+                background:
+                  'radial-gradient(130% 130% at 50% -25%, #7cc0ff 0%, #3b86f5 45%, #1d55e0 100%)',
+                boxShadow:
+                  'inset 0 2px 1px rgba(255,255,255,0.85), inset 0 -8px 16px rgba(9,36,110,0.55), inset 0 10px 18px rgba(255,255,255,0.28), 0 14px 30px rgba(37,99,235,0.45), 0 5px 12px rgba(37,99,235,0.30)',
+              }}
             >
-              <div className="absolute inset-0 w-[50%] h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 -translate-x-full group-hover:sg-shimmer" />
+              {/* Glossy top-half highlight of the pill */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-2 right-2 top-1 h-[42%] rounded-full"
+                style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0))' }}
+              />
+              <div className="absolute inset-0 w-[50%] h-full bg-gradient-to-r from-transparent via-white/25 to-transparent -skew-x-12 -translate-x-full group-hover:sg-shimmer" />
               {isLoggingIn ? (
                 <>
                   <RefreshCw className="w-4 h-4 animate-spin" />
