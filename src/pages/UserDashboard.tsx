@@ -982,7 +982,7 @@ export default function UserDashboard() {
             </div>
 
             {/* Nominate Traveler Section */}
-            <div className="p-4 bg-white/5 border border-white/5 rounded-xl space-y-4">
+            <div className="glass-soft p-4 border rounded-2xl space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex flex-col">
                   <span className="text-sm font-semibold text-slate-200">Nominate Another Passenger</span>
