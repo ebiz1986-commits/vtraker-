@@ -213,10 +213,27 @@ export default function LandingPage() {
         <motion.div
           animate={shake ? { x: [-10, 10, -8, 8, -5, 5, 0] } : {}}
           transition={{ duration: 0.5 }}
-          className="w-full rounded-[28px] sm:rounded-[32px] p-6 min-[410px]:p-9 relative overflow-hidden bg-[#0b1526]/90 border border-white/10 backdrop-blur-2xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.9)]"
+          className="w-full rounded-[28px] sm:rounded-[32px] p-6 min-[410px]:p-9 relative overflow-hidden backdrop-blur-2xl backdrop-saturate-200"
+          style={{
+            border: '1.5px solid transparent',
+            background:
+              'linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03)) padding-box, ' +
+              'linear-gradient(140deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.15) 22%, rgba(255,255,255,0.02) 46%, rgba(255,255,255,0) 58%, rgba(120,190,255,0.25) 82%, rgba(255,255,255,0.6) 100%) border-box',
+            boxShadow:
+              'inset 0 2px 1px rgba(255,255,255,0.75), inset 0 16px 30px rgba(255,255,255,0.08), inset 0 -16px 36px rgba(0,8,26,0.5), inset 0 -2px 2px rgba(255,255,255,0.12), 0 30px 60px -15px rgba(0,0,0,0.9)',
+          }}
         >
+          {/* Cave-glass diagonal gloss streak */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-[inherit]"
+            style={{
+              background:
+                'linear-gradient(135deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.05) 32%, rgba(255,255,255,0) 52%)',
+            }}
+          />
           {/* Top accent line */}
-          <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-sky-400 to-transparent" />
+          <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-sky-400 to-transparent z-10" />
 
           <form onSubmit={handlePinLogin} className="flex flex-col gap-6 relative z-10">
             {/* Brand header */}
@@ -256,10 +273,10 @@ export default function LandingPage() {
 
               <div
                 onClick={handleContainerClick}
-                className={`relative rounded-2xl px-7 py-5 flex justify-between items-center w-full max-w-[300px] mx-auto cursor-text transition-all duration-300 bg-[#060c18] border ${
+                className={`relative rounded-2xl px-7 py-5 flex justify-between items-center w-full max-w-[300px] mx-auto cursor-text transition-all duration-300 bg-white/[0.03] backdrop-blur-xl border ${
                   isFocused
-                    ? 'border-sky-400 shadow-[0_0_0_3px_rgba(56,189,248,0.15)]'
-                    : 'border-white/10'
+                    ? 'border-sky-400 shadow-[inset_0_2px_1px_rgba(255,255,255,0.35),inset_0_8px_16px_rgba(0,6,22,0.55),inset_0_-2px_2px_rgba(255,255,255,0.12),0_0_0_3px_rgba(56,189,248,0.2)]'
+                    : 'border-white/15 shadow-[inset_0_2px_1px_rgba(255,255,255,0.28),inset_0_8px_16px_rgba(0,6,22,0.55),inset_0_-2px_2px_rgba(255,255,255,0.10)]'
                 }`}
               >
                 {Array.from({ length: 6 }).map((_, i) => {
