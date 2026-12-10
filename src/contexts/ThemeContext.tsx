@@ -12,46 +12,26 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeType>(() => {
-    try {
-      const saved = localStorage.getItem('sko-vbooking-theme') as ThemeType;
-      if (['dark', 'light'].includes(saved)) {
-        return saved;
-      }
-      return 'dark';
-    } catch (e) {
-      console.warn("Storage is blocked or disabled inside this sandbox/iframe:", e);
-      return 'dark';
-    }
-  });
+  // The app now ships a single light Liquid Glass look. Theme is fixed to
+  // 'light' so every surface gets the frosted-glass styling.
+  const theme: ThemeType = 'light';
 
   useEffect(() => {
     const root = document.documentElement;
     const body = document.body;
-    try {
-      // Remove all theme classes first
-      root.classList.remove('light-theme');
-      body.classList.remove('light-theme');
-      
-      if (theme === 'light') {
-        root.classList.add('light-theme');
-        body.classList.add('light-theme');
-      }
-      
-      localStorage.setItem('sko-vbooking-theme', theme);
-    } catch (e) {
-      console.warn("Unable to persist theme state:", e);
-    }
-  }, [theme]);
+    root.classList.add('light-theme');
+    body.classList.add('light-theme');
+  }, []);
 
-  const toggleTheme = () => {
-    setThemeState(prev => prev === 'light' ? 'dark' : 'light');
-  };
+  // Kept as no-ops so existing consumers keep working after the dark theme
+  // and its toggle were removed.
+  const setTheme = (_t: ThemeType) => {};
+  const toggleTheme = () => {};
 
-  const isLight = theme === 'light';
+  const isLight = true;
 
   return (
-    <ThemeContext.Provider value={{ isLight, theme, setTheme: setThemeState, toggleTheme }}>
+    <ThemeContext.Provider value={{ isLight, theme, setTheme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );
