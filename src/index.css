@@ -669,6 +669,89 @@ body.light-theme .glass-card[class*="border-white/"] {
 }
 
 /* ============================================================
+   Driver / Admin dashboards — map remaining hardcoded dark
+   surfaces, borders and status pills to the light glass palette.
+   ============================================================ */
+
+/* Dark hex panel backgrounds -> frosted white glass */
+body.light-theme .bg-\[\#070b14\],
+body.light-theme .bg-\[\#0a0f1c\],
+body.light-theme .bg-\[\#0a0f1d\],
+body.light-theme .bg-\[\#0d1425\],
+body.light-theme .bg-\[\#0d1527\],
+body.light-theme .bg-\[\#111827\],
+body.light-theme .bg-\[\#111a31\],
+body.light-theme .bg-\[\#0e1626\],
+body.light-theme .bg-\[\#16213e\],
+body.light-theme .bg-\[\#090e1a\],
+body.light-theme .bg-\[\#0c1424\],
+body.light-theme .bg-\[\#0b0f19\],
+body.light-theme .bg-\[\#0F1419\],
+body.light-theme .bg-\[\#1e293b\] {
+  background: rgba(255, 255, 255, 0.55) !important;
+  color: #1e2a44 !important;
+}
+
+/* Dark hex borders -> soft light rims */
+body.light-theme .border-\[\#1f2937\],
+body.light-theme .border-\[\#2c3e66\] {
+  border-color: rgba(120, 145, 190, 0.28) !important;
+}
+
+/* Dark translucent panel fills (slate 700-950) -> light translucent */
+body.light-theme .bg-slate-700\/80,
+body.light-theme .bg-slate-800\/10,
+body.light-theme .bg-slate-800\/15,
+body.light-theme .bg-slate-800\/30,
+body.light-theme .bg-slate-800\/40,
+body.light-theme .bg-slate-800\/80,
+body.light-theme .bg-slate-900\/15,
+body.light-theme .bg-slate-900\/30,
+body.light-theme .bg-slate-900\/80,
+body.light-theme .bg-slate-900\/90,
+body.light-theme .bg-slate-900\/95,
+body.light-theme .bg-slate-950\/40 {
+  background: rgba(255, 255, 255, 0.55) !important;
+  color: #1e2a44 !important;
+}
+body.light-theme .bg-slate-500\/15,
+body.light-theme .bg-slate-400\/20 {
+  background: rgba(120, 145, 190, 0.14) !important;
+}
+
+/* Colored status pills: dark navy/purple/blue/red tints -> light tints */
+body.light-theme .bg-blue-900\/20,
+body.light-theme .bg-blue-900\/30,
+body.light-theme .bg-blue-950\/20,
+body.light-theme .bg-blue-600\/5,
+body.light-theme .bg-blue-500\/10 {
+  background: rgba(47, 107, 255, 0.12) !important;
+}
+body.light-theme .bg-purple-900\/30,
+body.light-theme .bg-purple-500\/10 {
+  background: rgba(147, 51, 234, 0.12) !important;
+}
+body.light-theme .bg-red-900\/40,
+body.light-theme .bg-red-950\/10,
+body.light-theme .bg-red-950\/20,
+body.light-theme .bg-red-950\/40,
+body.light-theme .bg-red-950\/45 {
+  background: rgba(239, 68, 68, 0.10) !important;
+}
+
+/* Accent text that is too light on white -> darker, legible shades */
+body.light-theme .text-blue-300,
+body.light-theme .text-blue-400 { color: #2563c9 !important; }
+body.light-theme .text-purple-400 { color: #7a3fd0 !important; }
+body.light-theme .text-sky-300,
+body.light-theme .text-sky-400,
+body.light-theme .text-\[\#38bdf8\] { color: #2563c9 !important; }
+body.light-theme .text-green-400,
+body.light-theme .text-emerald-400 { color: #0f9d6a !important; }
+body.light-theme .text-red-400,
+body.light-theme .text-red-300 { color: #c0392b !important; }
+
+/* ============================================================
    Toast (sonner) — thick cave-glass with beveled rim
    ============================================================ */
 [data-sonner-toast] {
