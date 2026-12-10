@@ -214,10 +214,12 @@ export default function LandingPage() {
           transition={{ duration: 0.5 }}
           className="w-full rounded-[28px] sm:rounded-[32px] p-6 min-[410px]:p-9 relative overflow-hidden backdrop-blur-2xl backdrop-saturate-200"
           style={{
-            border: '1px solid rgba(255,255,255,0.8)',
-            background: 'rgba(255,255,255,0.5)',
+            border: '1.5px solid transparent',
+            background:
+              'linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,255,255,0.42)) padding-box, ' +
+              'linear-gradient(140deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0.45) 20%, rgba(255,255,255,0.1) 46%, rgba(255,255,255,0) 58%, rgba(150,185,255,0.55) 82%, rgba(255,255,255,0.95) 100%) border-box',
             boxShadow:
-              'inset 0 1px 1px rgba(255,255,255,0.95), inset 0 -1px 2px rgba(120,140,180,0.10), 0 24px 60px rgba(90,120,170,0.22), 0 4px 14px rgba(90,120,170,0.12)',
+              'inset 0 2px 2px rgba(255,255,255,1), inset 0 16px 30px rgba(255,255,255,0.55), inset 0 -16px 36px rgba(120,145,190,0.30), inset 0 -2px 2px rgba(255,255,255,0.6), 0 28px 62px rgba(90,120,170,0.28), 0 10px 22px rgba(90,120,170,0.16)',
           }}
         >
           {/* Cave-glass diagonal gloss streak */}
@@ -270,10 +272,10 @@ export default function LandingPage() {
 
               <div
                 onClick={handleContainerClick}
-                className={`relative rounded-2xl px-7 py-5 flex justify-between items-center w-full max-w-[300px] mx-auto cursor-text transition-all duration-300 bg-white/50 backdrop-blur-xl border ${
+                className={`relative rounded-2xl px-7 py-5 flex justify-between items-center w-full max-w-[300px] mx-auto cursor-text transition-all duration-300 bg-white/60 backdrop-blur-xl border ${
                   isFocused
-                    ? 'border-sky-400 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),inset_0_2px_8px_rgba(120,140,180,0.22),0_0_0_3px_rgba(47,107,255,0.18)]'
-                    : 'border-white/80 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),inset_0_2px_8px_rgba(120,140,180,0.18)]'
+                    ? 'border-sky-400 shadow-[inset_0_3px_7px_rgba(120,145,190,0.32),inset_0_1px_1px_rgba(255,255,255,0.9),0_0_0_3px_rgba(47,107,255,0.18)]'
+                    : 'border-white/80 shadow-[inset_0_3px_7px_rgba(120,145,190,0.28),inset_0_1px_1px_rgba(255,255,255,0.9)]'
                 }`}
               >
                 {Array.from({ length: 6 }).map((_, i) => {
