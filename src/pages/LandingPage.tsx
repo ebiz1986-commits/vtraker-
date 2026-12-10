@@ -143,7 +143,7 @@ export default function LandingPage() {
 
   if (loading) {
     return (
-      <div className="flex flex-col gap-4 justify-center items-center h-screen w-full bg-[#070d1a] text-sky-400 font-sans">
+      <div className="flex flex-col gap-4 justify-center items-center h-screen w-full text-sky-500 font-sans" style={{ background: 'linear-gradient(160deg, #e8eef9 0%, #eef2f8 45%, #e4ecf7 100%)' }}>
         <RefreshCw className="w-8 h-8 animate-spin" />
         <span className="text-xs font-bold tracking-[0.2em] uppercase text-slate-400">Loading System…</span>
       </div>
@@ -151,7 +151,7 @@ export default function LandingPage() {
   }
 
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center relative overflow-y-auto font-sans select-none py-10 px-4 bg-[#070d1a]">
+    <div className="min-h-screen w-full flex flex-col items-center justify-center relative overflow-y-auto font-sans select-none py-10 px-4" style={{ background: 'radial-gradient(760px 520px at 8% 2%, rgba(150,190,255,0.55), transparent 60%), radial-gradient(720px 560px at 96% 8%, rgba(190,170,255,0.45), transparent 62%), radial-gradient(840px 640px at 85% 100%, rgba(150,225,220,0.42), transparent 60%), linear-gradient(160deg, #e8eef9 0%, #eef2f8 45%, #e4ecf7 100%)' }}>
       <style>{`
         @keyframes sg-shimmer {
           0% { transform: translateX(-150%) skewX(-15deg); }
@@ -173,15 +173,14 @@ export default function LandingPage() {
         )}
       </AnimatePresence>
 
-      {/* Background: navy gradient, fine grid, soft blue glows */}
+      {/* Background: soft daylight grid + gentle colour glows */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0a1324] via-[#070d1a] to-[#05080f]" />
         <div
-          className="absolute inset-0 opacity-[0.06]"
+          className="absolute inset-0 opacity-[0.05]"
           style={{
             backgroundImage: `
-              linear-gradient(to right, rgba(96, 165, 250, 0.4) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(96, 165, 250, 0.4) 1px, transparent 1px)
+              linear-gradient(to right, rgba(80, 120, 200, 0.5) 1px, transparent 1px),
+              linear-gradient(to bottom, rgba(80, 120, 200, 0.5) 1px, transparent 1px)
             `,
             backgroundSize: '48px 48px',
           }}
@@ -217,10 +216,10 @@ export default function LandingPage() {
           style={{
             border: '1.5px solid transparent',
             background:
-              'linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03)) padding-box, ' +
-              'linear-gradient(140deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.15) 22%, rgba(255,255,255,0.02) 46%, rgba(255,255,255,0) 58%, rgba(120,190,255,0.25) 82%, rgba(255,255,255,0.6) 100%) border-box',
+              'linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,255,255,0.42)) padding-box, ' +
+              'linear-gradient(140deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0.45) 20%, rgba(255,255,255,0.1) 46%, rgba(255,255,255,0) 58%, rgba(150,185,255,0.55) 82%, rgba(255,255,255,0.95) 100%) border-box',
             boxShadow:
-              'inset 0 2px 1px rgba(255,255,255,0.75), inset 0 16px 30px rgba(255,255,255,0.08), inset 0 -16px 36px rgba(0,8,26,0.5), inset 0 -2px 2px rgba(255,255,255,0.12), 0 30px 60px -15px rgba(0,0,0,0.9)',
+              'inset 0 2px 2px rgba(255,255,255,1), inset 0 16px 30px rgba(255,255,255,0.55), inset 0 -16px 36px rgba(120,145,190,0.30), inset 0 -2px 2px rgba(255,255,255,0.6), 0 28px 62px rgba(90,120,170,0.28), 0 10px 22px rgba(90,120,170,0.16)',
           }}
         >
           {/* Cave-glass diagonal gloss streak */}
@@ -258,7 +257,7 @@ export default function LandingPage() {
                   initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
-                  className="p-3.5 text-xs rounded-xl text-center font-semibold border border-red-500/30 text-red-300 bg-red-950/40"
+                  className="p-3.5 text-xs rounded-xl text-center font-semibold border border-red-300 text-red-700 bg-red-50/80 backdrop-blur-sm"
                 >
                   {loginError}
                 </motion.div>
@@ -273,10 +272,10 @@ export default function LandingPage() {
 
               <div
                 onClick={handleContainerClick}
-                className={`relative rounded-2xl px-7 py-5 flex justify-between items-center w-full max-w-[300px] mx-auto cursor-text transition-all duration-300 bg-white/[0.03] backdrop-blur-xl border ${
+                className={`relative rounded-2xl px-7 py-5 flex justify-between items-center w-full max-w-[300px] mx-auto cursor-text transition-all duration-300 bg-white/60 backdrop-blur-xl border ${
                   isFocused
-                    ? 'border-sky-400 shadow-[inset_0_2px_1px_rgba(255,255,255,0.35),inset_0_8px_16px_rgba(0,6,22,0.55),inset_0_-2px_2px_rgba(255,255,255,0.12),0_0_0_3px_rgba(56,189,248,0.2)]'
-                    : 'border-white/15 shadow-[inset_0_2px_1px_rgba(255,255,255,0.28),inset_0_8px_16px_rgba(0,6,22,0.55),inset_0_-2px_2px_rgba(255,255,255,0.10)]'
+                    ? 'border-sky-400 shadow-[inset_0_3px_7px_rgba(120,145,190,0.32),inset_0_1px_1px_rgba(255,255,255,0.9),0_0_0_3px_rgba(47,107,255,0.18)]'
+                    : 'border-white/80 shadow-[inset_0_3px_7px_rgba(120,145,190,0.28),inset_0_1px_1px_rgba(255,255,255,0.9)]'
                 }`}
               >
                 {Array.from({ length: 6 }).map((_, i) => {
@@ -287,10 +286,10 @@ export default function LandingPage() {
                       key={i}
                       className={`w-3.5 h-3.5 rounded-full transition-all duration-200 ${
                         hasDigit
-                          ? 'bg-gradient-to-b from-sky-300 to-blue-600 shadow-[0_0_10px_rgba(56,189,248,0.7)]'
+                          ? 'bg-gradient-to-b from-sky-400 to-blue-600 shadow-[0_0_10px_rgba(47,107,255,0.5)]'
                           : isNext
-                            ? 'border-2 border-sky-400'
-                            : 'border-2 border-white/20'
+                            ? 'border-2 border-sky-500'
+                            : 'border-2 border-slate-400/50'
                       }`}
                     />
                   );

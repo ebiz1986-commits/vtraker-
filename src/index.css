@@ -269,18 +269,27 @@ body {
   }
 }
 
-/* HIGH-CONTRAST LIGHT THEME FOR DIRECT SUNLIGHT READABILITY */
+/* ============================================================
+   LIGHT LIQUID GLASS THEME (the app's single look)
+   Soft bright backdrop so the frosted glass has colour to refract.
+   ============================================================ */
 body.light-theme {
-  background: #f8fafc !important; /* Premium off-white/light-slate canvas */
-  background-image: none !important;
-  color: #0c1222 !important;
+  color: #1e2a44 !important;
+  background:
+    radial-gradient(760px 520px at 8% 2%,  rgba(150,190,255,0.55), transparent 60%),
+    radial-gradient(720px 560px at 96% 8%, rgba(190,170,255,0.45), transparent 62%),
+    radial-gradient(840px 640px at 85% 100%, rgba(150,225,220,0.42), transparent 60%),
+    linear-gradient(160deg, #e8eef9 0%, #eef2f8 45%, #e4ecf7 100%) !important;
+  background-attachment: fixed !important;
 }
 
-/* Header Adjustments */
+/* Header — frosted light glass */
 body.light-theme header {
-  background: #ffffff !important;
-  border-bottom: 2px solid #0c1222 !important;
-  box-shadow: 0 4px 20px rgba(12, 18, 34, 0.08) !important;
+  background: rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: blur(26px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(160%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 6px 24px rgba(90, 120, 170, 0.14) !important;
 }
 
 /* Title & General Typography Color Upgrades */
@@ -311,53 +320,100 @@ body.light-theme .label {
   font-weight: 850 !important; /* Super thick layout labels */
 }
 
-/* Cards Overrides */
+/* Cards — light 3D cave glass: beveled refractive rim, top light-pool,
+   recessed bottom, raised off the page */
 body.light-theme .glass-card {
-  background: #ffffff !important;
-  border: 2px solid #0c1222 !important;
-  box-shadow: 5px 5px 0px #0c1222 !important;
-  color: #0c1222 !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.60), rgba(255,255,255,0.40)) padding-box,
+    linear-gradient(140deg,
+      rgba(255,255,255,1) 0%,   rgba(255,255,255,0.45) 20%,
+      rgba(255,255,255,0.10) 46%, rgba(255,255,255,0) 58%,
+      rgba(150,185,255,0.55) 82%, rgba(255,255,255,0.95) 100%) border-box !important;
+  backdrop-filter: blur(30px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(155%) !important;
+  border: 1.5px solid transparent !important;
+  border-radius: 24px !important;
+  color: #1e2a44 !important;
+  box-shadow:
+    inset 0 2px 2px   rgba(255,255,255,1),        /* bright top catch   */
+    inset 0 16px 30px rgba(255,255,255,0.55),      /* light pool at top  */
+    inset 0 -16px 36px rgba(120,145,190,0.30),     /* recessed bottom    */
+    inset 0 -2px 2px  rgba(255,255,255,0.60),
+    0 26px 58px rgba(90,120,170,0.26),             /* elevation          */
+    0 10px 22px rgba(90,120,170,0.16) !important;
 }
 
 body.light-theme .glass-card:hover {
-  background: #ffffff !important;
-  border-color: #2563eb !important;
-  box-shadow: 7px 7px 0px #2563eb !important;
-  transform: none !important;
+  transform: translateY(-2px) !important;
+  box-shadow:
+    inset 0 2px 2px   rgba(255,255,255,1),
+    inset 0 16px 30px rgba(255,255,255,0.60),
+    inset 0 -16px 36px rgba(120,145,190,0.30),
+    inset 0 -2px 2px  rgba(255,255,255,0.60),
+    0 34px 70px rgba(90,120,170,0.32),
+    0 12px 26px rgba(90,120,170,0.18) !important;
 }
 
-/* Sunlight mode is a flat high-contrast theme — drop the glass gloss & blur */
-body.light-theme .glass-card::before,
+/* bright white gloss + lens ring for the light glass */
+body.light-theme .glass-card::before {
+  display: block !important;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.70) 0%, rgba(255,255,255,0.18) 30%, rgba(255,255,255,0) 52%
+  ) !important;
+}
 body.light-theme .glass-card::after {
-  display: none !important;
-}
-body.light-theme .booking-card-attractive {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-body.light-theme .booking-card-attractive {
-  background: #ffffff !important;
-  border: 2.5px solid #2563eb !important;
-  box-shadow: 6px 6px 0px #2563eb !important;
-  animation: none !important; /* Disable glow animation for static legibility under high glare */
+  display: block !important;
+  box-shadow:
+    inset 0 0 20px rgba(255,255,255,0.50),
+    inset 0 1px 1px rgba(255,255,255,0.80) !important;
 }
 
-/* Forms / Input Fields */
+/* Instant-allocator / booking card — light 3D glass with blue-tinted rim */
+body.light-theme .booking-card-attractive {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.62), rgba(236,243,255,0.46)) padding-box,
+    linear-gradient(140deg,
+      rgba(255,255,255,1) 0%, rgba(255,255,255,0.3) 24%,
+      rgba(255,255,255,0) 56%, rgba(120,165,255,0.70) 100%) border-box !important;
+  backdrop-filter: blur(30px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(165%) !important;
+  border: 1.5px solid transparent !important;
+  box-shadow:
+    inset 0 2px 2px   rgba(255,255,255,1),
+    inset 0 16px 30px rgba(255,255,255,0.50),
+    inset 0 -16px 36px rgba(110,140,210,0.28),
+    0 26px 58px rgba(90, 120, 170, 0.26),
+    0 0 26px rgba(120, 165, 255, 0.14) !important;
+}
+
+/* Forms / Input Fields — carved light glass well */
 body.light-theme .input-field,
 body.light-theme select {
-  background: #ffffff !important;
-  border: 2px solid #0c1222 !important;
-  color: #0c1222 !important;
-  font-weight: 700 !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.55)) padding-box,
+    linear-gradient(160deg, #fff, rgba(255,255,255,0.3) 50%, rgba(150,185,255,0.4)) border-box !important;
+  backdrop-filter: blur(16px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+  border: 1.5px solid transparent !important;
+  color: #1e2a44 !important;
+  font-weight: 600 !important;
+  box-shadow:
+    inset 0 2px 5px rgba(120,145,190,0.28),   /* recessed well       */
+    inset 0 1px 1px rgba(255,255,255,0.90),
+    0 1px 2px rgba(255,255,255,0.60) !important;
 }
+
+body.light-theme .input-field::placeholder { color: #93a0b8 !important; }
 
 body.light-theme .input-field:focus,
 body.light-theme select:focus {
-  background: #ffffff !important;
-  border-color: #2563eb !important;
-  outline: 2px solid #2563eb !important;
-  box-shadow: none !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  border-color: rgba(47, 107, 255, 0.55) !important;
+  outline: none !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,0.95),
+    0 0 0 3px rgba(47, 107, 255, 0.16) !important;
 }
 
 body.light-theme select option {
@@ -366,18 +422,28 @@ body.light-theme select option {
   font-weight: 700 !important;
 }
 
-/* Primary Button Styling Override for Sunlight readability */
+/* Primary Button — thick 3D blue glass with beveled rim */
 body.light-theme .btn-primary {
-  background: #2563eb !important; /* High-contrast blue background */
+  background:
+    linear-gradient(180deg, #5f90ff, #2f6bff) padding-box,
+    linear-gradient(145deg, rgba(255,255,255,0.95), rgba(255,255,255,0.2) 42%,
+      rgba(255,255,255,0) 60%, rgba(190,215,255,0.7)) border-box !important;
   color: #ffffff !important;
-  border: 2px solid #0c1222 !important;
-  box-shadow: 4px 4px 0px #0c1222 !important;
+  border: 1.5px solid transparent !important;
   font-weight: 800 !important;
+  box-shadow:
+    inset 0 2px 1px   rgba(255,255,255,0.90),
+    inset 0 10px 18px rgba(255,255,255,0.28),
+    inset 0 -11px 20px rgba(10,40,120,0.40),
+    0 12px 28px rgba(47,107,255,0.40) !important;
 }
 
 body.light-theme .btn-primary:hover:not(:disabled) {
-  background: #1d4ed8 !important;
-  box-shadow: 6px 6px 0px #0c1222 !important;
+  box-shadow:
+    inset 0 2px 1px   rgba(255,255,255,0.95),
+    inset 0 10px 18px rgba(255,255,255,0.32),
+    inset 0 -11px 20px rgba(10,40,120,0.40),
+    0 16px 34px rgba(47,107,255,0.50) !important;
 }
 
 /* Nested elements, details, driver panel lists and list rows */
@@ -388,8 +454,8 @@ body.light-theme .bg-[rgba(255,255,255,0.05)],
 body.light-theme .bg-slate-950\/60,
 body.light-theme .bg-slate-950\/80,
 body.light-theme .bg-slate-900\/60 {
-  background: #f1f5f9 !important;
-  color: #0c1222 !important;
+  background: rgba(255, 255, 255, 0.55) !important;
+  color: #1e2a44 !important;
 }
 
 /* Line separators and borders mapping */
@@ -491,16 +557,13 @@ body.light-theme .glass-card .animate-pulse {
 }
 
 /* Ensure TripItemSkeleton container behaves with premium slate borders under light mode */
-body.light-theme .glass-card.border-white\/\[0\.05\] {
-  border: 2px solid #0c1222 !important;
-  background: #ffffff !important;
-  box-shadow: 5px 5px 0px #0c1222 !important;
-}
-
+body.light-theme .glass-card.border-white\/\[0\.05\],
 body.light-theme .glass-card[class*="border-white/"] {
-  border: 2px solid #0c1222 !important;
-  background: #ffffff !important;
-  box-shadow: 5px 5px 0px #0c1222 !important;
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  background: rgba(255, 255, 255, 0.46) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    0 10px 30px rgba(90, 120, 170, 0.16) !important;
 }
 
 @keyframes install-flash {
@@ -634,16 +697,18 @@ body.light-theme .glass-card[class*="border-white/"] {
   filter: drop-shadow(0 1px 2px rgba(0,0,0,0.35));
 }
 
-/* Sunlight mode: toasts go solid high-contrast like the rest of the UI */
+/* Light glass toasts */
 body.light-theme [data-sonner-toast] {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  background: #ffffff !important;
-  border: 2px solid #0c1222 !important;
-  color: #0c1222 !important;
-  box-shadow: 5px 5px 0 #0c1222 !important;
+  background: rgba(255, 255, 255, 0.60) !important;
+  backdrop-filter: blur(28px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  color: #1e2a44 !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,0.95),
+    0 14px 36px rgba(90, 120, 170, 0.22) !important;
 }
-body.light-theme [data-sonner-toast] [data-description] { color: #1e293b !important; }
+body.light-theme [data-sonner-toast] [data-description] { color: #5a6b88 !important; }
 
 /* ============================================================
    Liquid Glass — accessibility & performance fallbacks
