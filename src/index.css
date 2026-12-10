@@ -276,10 +276,11 @@ body {
 body.light-theme {
   color: #1e2a44 !important;
   background:
-    radial-gradient(760px 520px at 8% 2%,  rgba(150,190,255,0.55), transparent 60%),
-    radial-gradient(720px 560px at 96% 8%, rgba(190,170,255,0.45), transparent 62%),
-    radial-gradient(840px 640px at 85% 100%, rgba(150,225,220,0.42), transparent 60%),
-    linear-gradient(160deg, #e8eef9 0%, #eef2f8 45%, #e4ecf7 100%) !important;
+    radial-gradient(680px 520px at 6% 0%,   rgba(99,160,255,0.78), transparent 58%),
+    radial-gradient(640px 560px at 98% 6%,  rgba(168,132,255,0.70), transparent 60%),
+    radial-gradient(760px 640px at 88% 100%, rgba(78,210,200,0.62), transparent 58%),
+    radial-gradient(520px 480px at 18% 96%,  rgba(255,168,205,0.48), transparent 60%),
+    linear-gradient(160deg, #dbe7fb 0%, #e7edfa 45%, #d8ecf3 100%) !important;
   background-attachment: fixed !important;
 }
 
@@ -328,68 +329,78 @@ body.light-theme .label {
 /* Cards — light 3D cave glass: beveled refractive rim, top light-pool,
    recessed bottom, raised off the page */
 body.light-theme .glass-card {
+  /* cleaner, more transparent fill so the glass reads crisp, not milky */
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.60), rgba(255,255,255,0.40)) padding-box,
-    linear-gradient(140deg,
-      rgba(255,255,255,1) 0%,   rgba(255,255,255,0.45) 20%,
-      rgba(255,255,255,0.10) 46%, rgba(255,255,255,0) 58%,
-      rgba(150,185,255,0.55) 82%, rgba(255,255,255,0.95) 100%) border-box !important;
-  backdrop-filter: blur(30px) saturate(155%) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(155%) !important;
+    linear-gradient(180deg, rgba(255,255,255,0.46), rgba(255,255,255,0.24)) padding-box,
+    /* bright rim the whole way round (refraction edge of a bubble) */
+    linear-gradient(135deg,
+      rgba(255,255,255,1) 0%,   rgba(255,255,255,0.65) 24%,
+      rgba(185,210,255,0.35) 50%, rgba(255,255,255,0.70) 76%,
+      rgba(255,255,255,1) 100%) border-box !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
   border: 1.5px solid transparent !important;
-  border-radius: 24px !important;
+  border-radius: 32px !important;
   color: #1e2a44 !important;
   box-shadow:
-    inset 0 2px 2px   rgba(255,255,255,1),        /* bright top catch   */
-    inset 0 16px 30px rgba(255,255,255,0.55),      /* light pool at top  */
-    inset 0 -16px 36px rgba(120,145,190,0.30),     /* recessed bottom    */
-    inset 0 -2px 2px  rgba(255,255,255,0.60),
-    0 26px 58px rgba(90,120,170,0.26),             /* elevation          */
-    0 10px 22px rgba(90,120,170,0.16) !important;
+    inset 0 3px 2px    rgba(255,255,255,1),        /* crisp top rim catch      */
+    inset 0 22px 34px  rgba(255,255,255,0.70),      /* convex top dome light     */
+    inset 0 -26px 40px rgba(105,135,195,0.34),      /* curved bottom shade (bulge)*/
+    inset 0 -3px 3px   rgba(255,255,255,0.70),      /* bottom rim catch           */
+    0 30px 60px rgba(80,115,170,0.26),              /* soft elevation             */
+    0 12px 24px rgba(80,115,170,0.16) !important;
 }
 
 body.light-theme .glass-card:hover {
   transform: translateY(-2px) !important;
   box-shadow:
-    inset 0 2px 2px   rgba(255,255,255,1),
-    inset 0 16px 30px rgba(255,255,255,0.60),
-    inset 0 -16px 36px rgba(120,145,190,0.30),
-    inset 0 -2px 2px  rgba(255,255,255,0.60),
-    0 34px 70px rgba(90,120,170,0.32),
-    0 12px 26px rgba(90,120,170,0.18) !important;
+    inset 0 3px 2px    rgba(255,255,255,1),
+    inset 0 22px 34px  rgba(255,255,255,0.78),
+    inset 0 -26px 40px rgba(105,135,195,0.34),
+    inset 0 -3px 3px   rgba(255,255,255,0.70),
+    0 38px 74px rgba(80,115,170,0.32),
+    0 14px 28px rgba(80,115,170,0.18) !important;
 }
 
-/* bright white gloss + lens ring for the light glass */
+/* convex dome highlight: a big top reflection + a small secondary glint
+   — the classic two-highlight look of a glass bubble */
 body.light-theme .glass-card::before {
   display: block !important;
-  background: linear-gradient(
-    135deg,
-    rgba(255,255,255,0.70) 0%, rgba(255,255,255,0.18) 30%, rgba(255,255,255,0) 52%
-  ) !important;
+  background:
+    radial-gradient(120% 78% at 30% -12%,
+      rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.38) 22%, rgba(255,255,255,0) 50%),
+    radial-gradient(42% 30% at 80% 10%,
+      rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 60%) !important;
 }
+/* bright inner contour, right at the edge, to close the bubble rim */
 body.light-theme .glass-card::after {
   display: block !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
   box-shadow:
-    inset 0 0 20px rgba(255,255,255,0.50),
-    inset 0 1px 1px rgba(255,255,255,0.80) !important;
+    inset 0 0 0 1px rgba(255,255,255,0.60),
+    inset 0 0 26px  rgba(255,255,255,0.40) !important;
 }
 
 /* Instant-allocator / booking card — light 3D glass with blue-tinted rim */
 body.light-theme .booking-card-attractive {
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.62), rgba(236,243,255,0.46)) padding-box,
-    linear-gradient(140deg,
-      rgba(255,255,255,1) 0%, rgba(255,255,255,0.3) 24%,
-      rgba(255,255,255,0) 56%, rgba(120,165,255,0.70) 100%) border-box !important;
-  backdrop-filter: blur(30px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(165%) !important;
+    linear-gradient(180deg, rgba(255,255,255,0.48), rgba(235,243,255,0.28)) padding-box,
+    linear-gradient(135deg,
+      rgba(255,255,255,1) 0%, rgba(255,255,255,0.6) 24%,
+      rgba(150,185,255,0.40) 50%, rgba(255,255,255,0.7) 76%,
+      rgba(140,175,255,0.85) 100%) border-box !important;
+  backdrop-filter: blur(22px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
   border: 1.5px solid transparent !important;
+  border-radius: 32px !important;
   box-shadow:
-    inset 0 2px 2px   rgba(255,255,255,1),
-    inset 0 16px 30px rgba(255,255,255,0.50),
-    inset 0 -16px 36px rgba(110,140,210,0.28),
-    0 26px 58px rgba(90, 120, 170, 0.26),
-    0 0 26px rgba(120, 165, 255, 0.14) !important;
+    inset 0 3px 2px    rgba(255,255,255,1),
+    inset 0 22px 34px  rgba(255,255,255,0.68),
+    inset 0 -26px 40px rgba(105,135,205,0.30),
+    inset 0 -3px 3px   rgba(255,255,255,0.70),
+    0 30px 60px rgba(90,120,170,0.26),
+    0 0 28px rgba(120,165,255,0.16) !important;
 }
 
 /* Forms / Input Fields — carved light glass well */
