@@ -191,17 +191,21 @@ body {
     box-shadow: none;
   }
 
-  /* Status Badge */
+  /* Status Badge — thick beveled glass chip */
   .status-badge {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 12px;
-    border-radius: 9px;
+    padding: 7px 13px;
+    border-radius: 10px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     text-transform: capitalize;
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.30);
+    box-shadow:
+      inset 0 1.5px 0  rgba(255, 255, 255, 0.45),  /* top catch-light      */
+      inset 0 0 0 1px  rgba(255, 255, 255, 0.10),  /* inner rim line       */
+      inset 0 -3px 5px rgba(0, 0, 0, 0.28),        /* recessed lower edge  */
+      0 2px 5px rgba(0, 0, 0, 0.28);               /* slight lift          */
   }
 
   .status-allocated, .status-accepted, .status-completed {
@@ -602,6 +606,46 @@ body.light-theme .glass-card[class*="border-white/"] {
 }
 
 /* ============================================================
+   Toast (sonner) — thick cave-glass with beveled rim
+   ============================================================ */
+[data-sonner-toast] {
+  border: 1.5px solid transparent !important;
+  border-radius: 16px !important;
+  color: #eef4fb !important;
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  backdrop-filter: blur(24px) saturate(200%);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05)) padding-box,
+    linear-gradient(140deg,
+      rgba(255,255,255,0.85) 0%,  rgba(255,255,255,0.15) 24%,
+      rgba(255,255,255,0.02) 48%, rgba(255,255,255,0)    60%,
+      rgba(120,190,255,0.30) 82%, rgba(255,255,255,0.60) 100%) border-box !important;
+  box-shadow:
+    inset 0 2px 1px   rgba(255,255,255,0.75),
+    inset 0 12px 22px rgba(255,255,255,0.08),
+    inset 0 -12px 28px rgba(0,8,26,0.45),
+    inset 0 -2px 2px  rgba(255,255,255,0.12),
+    0 20px 48px rgba(2,8,24,0.50) !important;
+}
+[data-sonner-toast] [data-title]       { font-weight: 700 !important; }
+[data-sonner-toast] [data-description] { color: rgba(238,244,251,0.82) !important; }
+/* status icons keep their colour; give the icon a soft lit chip */
+[data-sonner-toast] [data-icon] {
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.35));
+}
+
+/* Sunlight mode: toasts go solid high-contrast like the rest of the UI */
+body.light-theme [data-sonner-toast] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: #ffffff !important;
+  border: 2px solid #0c1222 !important;
+  color: #0c1222 !important;
+  box-shadow: 5px 5px 0 #0c1222 !important;
+}
+body.light-theme [data-sonner-toast] [data-description] { color: #1e293b !important; }
+
+/* ============================================================
    Liquid Glass — accessibility & performance fallbacks
    ============================================================ */
 
@@ -609,7 +653,8 @@ body.light-theme .glass-card[class*="border-white/"] {
 @media (prefers-reduced-transparency: reduce) {
   .glass-card,
   .booking-card-attractive,
-  .input-field {
+  .input-field,
+  [data-sonner-toast] {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     background: rgba(18, 24, 38, 0.97) !important;
@@ -641,7 +686,8 @@ body.light-theme .glass-card[class*="border-white/"] {
 /* Fallback when backdrop-filter is unsupported: become opaque so text stays legible */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass-card,
-  .booking-card-attractive {
+  .booking-card-attractive,
+  [data-sonner-toast] {
     background: rgba(18, 24, 38, 0.94) !important;
     border: 1px solid rgba(255, 255, 255, 0.18) !important;
   }
