@@ -275,12 +275,17 @@ body {
    ============================================================ */
 body.light-theme {
   color: #1e2a44 !important;
-  background:
+  /* Top layer: soft light-blue honeycomb (matches the login screen).
+     Lower layers: the colour glows + base gradient. */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill='%237aa8dd' fill-opacity='0.5' fill-rule='evenodd'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/g%3E%3C/svg%3E"),
     radial-gradient(680px 520px at 6% 0%,   rgba(99,160,255,0.78), transparent 58%),
     radial-gradient(640px 560px at 98% 6%,  rgba(168,132,255,0.70), transparent 60%),
     radial-gradient(760px 640px at 88% 100%, rgba(78,210,200,0.62), transparent 58%),
     radial-gradient(520px 480px at 18% 96%,  rgba(255,168,205,0.48), transparent 60%),
     linear-gradient(160deg, #dbe7fb 0%, #e7edfa 45%, #d8ecf3 100%) !important;
+  background-size: 46px 80px, auto, auto, auto, auto, auto !important;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat !important;
   background-attachment: fixed !important;
 }
 
@@ -510,6 +515,190 @@ body.light-theme .text-\[\#ff8c00\] {
 body.light-theme .bg-\[\#0f172a\] {
   background-color: #ffffff !important;
   border: 2px solid #0c1222 !important;
+}
+
+/* ===========================================================================
+   Dashboard cards: the dark translucent navy surfaces (bg-[#0f172a]/30 etc.)
+   that were never remapped and read as muddy grey. Turn them into convex
+   3D glass bubbles to match the login screen. */
+body.light-theme .bg-\[\#0f172a\]\/30,
+body.light-theme .bg-\[\#0f172a\]\/40,
+body.light-theme .bg-\[\#0f172a\]\/50,
+body.light-theme .bg-\[\#0f172a\]\/60,
+body.light-theme .bg-\[\#0d1425\]\/30,
+body.light-theme .bg-\[\#0d1425\]\/40,
+body.light-theme .bg-\[\#0d1425\]\/50,
+body.light-theme .bg-\[\#0d1425\]\/60,
+body.light-theme .bg-\[\#0a0f1c\]\/30,
+body.light-theme .bg-\[\#090e1a\]\/85,
+body.light-theme .bg-\[\#111a31\]\/75 {
+  background:
+    radial-gradient(145% 125% at 50% -22%,
+      rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.56) 38%,
+      rgba(233,242,255,0.44) 72%, rgba(213,226,248,0.50) 100%) padding-box,
+    linear-gradient(140deg,
+      rgba(255,255,255,1) 0%,  rgba(255,255,255,0.55) 24%,
+      rgba(150,185,255,0.40) 58%, rgba(255,255,255,0.92) 100%) border-box !important;
+  border: 1.5px solid transparent !important;
+  border-radius: 24px !important;
+  color: #1e2a44 !important;
+  backdrop-filter: blur(20px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(185%) !important;
+  box-shadow:
+    inset 0 2px 2px   rgba(255,255,255,1),      /* top rim catch        */
+    inset 0 16px 26px rgba(255,255,255,0.60),    /* convex dome light     */
+    inset 0 -20px 34px rgba(96,124,178,0.26),    /* curved bottom shade   */
+    inset 0 -2px 2px  rgba(255,255,255,0.60),    /* bottom rim catch      */
+    0 20px 40px rgba(70,100,160,0.20),           /* soft elevation        */
+    0 8px 18px  rgba(70,100,160,0.12) !important;
+}
+
+/* News / SYSTEM STATUS bar — kill the dark gradient (from-*-950/40 to-slate-900/40)
+   and make it a light glass bubble bar. */
+body.light-theme .from-rose-950\/40,
+body.light-theme .from-blue-950\/40,
+body.light-theme .from-emerald-950\/40,
+body.light-theme .from-sky-950\/40 {
+  --tw-gradient-from: rgba(255,255,255,0.78) !important;
+  --tw-gradient-to: rgba(226,238,255,0.50) !important;
+  --tw-gradient-stops: rgba(255,255,255,0.78), rgba(226,238,255,0.50) !important;
+}
+body.light-theme .to-slate-900\/40 {
+  --tw-gradient-to: rgba(226,238,255,0.50) !important;
+  border-color: #cfe0f8 !important;
+  border-radius: 20px !important;
+  box-shadow:
+    inset 0 2px 2px   rgba(255,255,255,1),
+    inset 0 14px 22px rgba(255,255,255,0.55),
+    inset 0 -16px 26px rgba(96,124,178,0.22),
+    inset 0 -2px 2px  rgba(255,255,255,0.6),
+    0 16px 32px rgba(70,100,160,0.18) !important;
+}
+/* readable text for the coloured banner variants on the light bar */
+body.light-theme .text-rose-200 { color: #9f1239 !important; }
+body.light-theme .text-sky-200,
+body.light-theme .text-blue-200 { color: #1e40af !important; }
+body.light-theme .text-emerald-200 { color: #065f46 !important; }
+
+/* ===========================================================================
+   Solid action buttons -> 3D glass pills (convex gradient, top gloss, deep
+   base shade, coloured glow). Hue preserved per button. */
+body.light-theme button.bg-\[\#ff9900\],
+body.light-theme button.bg-emerald-600,
+body.light-theme button.bg-green-600,
+body.light-theme button.bg-blue-600,
+body.light-theme button.bg-blue-700,
+body.light-theme button.bg-red-600,
+body.light-theme button.bg-sky-600,
+body.light-theme button.bg-sky-500,
+body.light-theme button.bg-purple-600 {
+  border: 1px solid rgba(255,255,255,0.45) !important;
+  border-radius: 14px !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.30) !important;
+  backdrop-filter: blur(2px) !important;
+  transition: transform .15s var(--ease-glass, ease),
+              box-shadow .15s var(--ease-glass, ease),
+              filter .15s ease !important;
+}
+body.light-theme button.bg-\[\#ff9900\]:hover,
+body.light-theme button.bg-emerald-600:hover,
+body.light-theme button.bg-green-600:hover,
+body.light-theme button.bg-blue-600:hover,
+body.light-theme button.bg-blue-700:hover,
+body.light-theme button.bg-red-600:hover,
+body.light-theme button.bg-sky-600:hover,
+body.light-theme button.bg-sky-500:hover,
+body.light-theme button.bg-purple-600:hover {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.06) saturate(1.05) !important;
+}
+body.light-theme button.bg-\[\#ff9900\]:active,
+body.light-theme button.bg-emerald-600:active,
+body.light-theme button.bg-green-600:active,
+body.light-theme button.bg-blue-600:active,
+body.light-theme button.bg-red-600:active,
+body.light-theme button.bg-sky-600:active,
+body.light-theme button.bg-sky-500:active,
+body.light-theme button.bg-purple-600:active {
+  transform: translateY(0) scale(0.99) !important;
+}
+
+/* Orange (default Button) keeps dark text for contrast */
+body.light-theme button.bg-\[\#ff9900\] {
+  background: radial-gradient(135% 135% at 50% -25%, #ffd27a 0%, #ff9f1a 45%, #e07c00 100%) !important;
+  color: #2a1a00 !important;
+  text-shadow: 0 1px 1px rgba(255,255,255,0.35) !important;
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,0.85),
+    inset 0 -9px 16px rgba(120,66,0,0.45),
+    inset 0 10px 16px rgba(255,255,255,0.35),
+    0 10px 22px rgba(230,138,0,0.45) !important;
+}
+body.light-theme button.bg-emerald-600,
+body.light-theme button.bg-green-600 {
+  background: radial-gradient(135% 135% at 50% -25%, #6ee7b7 0%, #10b981 45%, #047857 100%) !important;
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,0.70),
+    inset 0 -9px 16px rgba(2,44,34,0.45),
+    inset 0 10px 16px rgba(255,255,255,0.22),
+    0 10px 22px rgba(5,150,105,0.42) !important;
+}
+body.light-theme button.bg-blue-600,
+body.light-theme button.bg-blue-700 {
+  background: radial-gradient(135% 135% at 50% -25%, #7cc0ff 0%, #3b86f5 45%, #1d55e0 100%) !important;
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,0.75),
+    inset 0 -9px 16px rgba(9,36,110,0.50),
+    inset 0 10px 16px rgba(255,255,255,0.26),
+    0 10px 22px rgba(37,99,235,0.45) !important;
+}
+body.light-theme button.bg-red-600 {
+  background: radial-gradient(135% 135% at 50% -25%, #fca5a5 0%, #ef4444 45%, #b91c1c 100%) !important;
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,0.70),
+    inset 0 -9px 16px rgba(90,10,10,0.48),
+    inset 0 10px 16px rgba(255,255,255,0.22),
+    0 10px 22px rgba(220,38,38,0.45) !important;
+}
+body.light-theme button.bg-sky-600,
+body.light-theme button.bg-sky-500 {
+  background: radial-gradient(135% 135% at 50% -25%, #7dd3fc 0%, #0ea5e9 45%, #0369a1 100%) !important;
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,0.72),
+    inset 0 -9px 16px rgba(4,50,80,0.46),
+    inset 0 10px 16px rgba(255,255,255,0.24),
+    0 10px 22px rgba(14,165,233,0.42) !important;
+}
+body.light-theme button.bg-purple-600 {
+  background: radial-gradient(135% 135% at 50% -25%, #c4b5fd 0%, #8b5cf6 45%, #6d28d9 100%) !important;
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,0.70),
+    inset 0 -9px 16px rgba(45,20,90,0.46),
+    inset 0 10px 16px rgba(255,255,255,0.22),
+    0 10px 22px rgba(139,92,246,0.42) !important;
+}
+
+/* Lift on hover so rows feel like floating bubbles */
+body.light-theme .bg-\[\#0f172a\]\/30:hover,
+body.light-theme .bg-\[\#0f172a\]\/40:hover,
+body.light-theme .hover\:bg-\[\#111a31\]\/75:hover,
+body.light-theme .hover\:bg-slate-800\/25:hover {
+  background:
+    radial-gradient(145% 125% at 50% -22%,
+      rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.62) 38%,
+      rgba(233,242,255,0.48) 72%, rgba(213,226,248,0.52) 100%) padding-box,
+    linear-gradient(140deg,
+      rgba(255,255,255,1) 0%,  rgba(255,255,255,0.6) 24%,
+      rgba(150,185,255,0.46) 58%, rgba(255,255,255,0.96) 100%) border-box !important;
+  box-shadow:
+    inset 0 2px 2px   rgba(255,255,255,1),
+    inset 0 16px 26px rgba(255,255,255,0.70),
+    inset 0 -20px 34px rgba(96,124,178,0.26),
+    inset 0 -2px 2px  rgba(255,255,255,0.60),
+    0 26px 50px rgba(70,100,160,0.26),
+    0 10px 22px rgba(70,100,160,0.15) !important;
 }
 
 body.light-theme .divide-white\/5 > * {
