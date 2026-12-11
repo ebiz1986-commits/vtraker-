@@ -347,19 +347,21 @@ body.light-theme .glass-card {
     inset 0 22px 34px  rgba(255,255,255,0.70),      /* convex top dome light     */
     inset 0 -26px 40px rgba(105,135,195,0.34),      /* curved bottom shade (bulge)*/
     inset 0 -3px 3px   rgba(255,255,255,0.70),      /* bottom rim catch           */
-    0 30px 60px rgba(80,115,170,0.26),              /* soft elevation             */
-    0 12px 24px rgba(80,115,170,0.16) !important;
+    0 10px 18px rgba(70,105,165,0.18),              /* close contact shadow       */
+    0 26px 44px rgba(70,105,165,0.26),              /* mid lift                   */
+    0 44px 80px rgba(60,95,155,0.34) !important;    /* deep 3D cast shadow        */
 }
 
 body.light-theme .glass-card:hover {
-  transform: translateY(-2px) !important;
+  transform: translateY(-4px) !important;
   box-shadow:
     inset 0 3px 2px    rgba(255,255,255,1),
-    inset 0 22px 34px  rgba(255,255,255,0.78),
+    inset 0 22px 34px  rgba(255,255,255,0.80),
     inset 0 -26px 40px rgba(105,135,195,0.34),
     inset 0 -3px 3px   rgba(255,255,255,0.70),
-    0 38px 74px rgba(80,115,170,0.32),
-    0 14px 28px rgba(80,115,170,0.18) !important;
+    0 12px 22px rgba(70,105,165,0.22),
+    0 34px 56px rgba(70,105,165,0.30),
+    0 56px 96px rgba(60,95,155,0.40) !important;
 }
 
 /* convex dome highlight: a big top reflection + a small secondary glint
@@ -399,7 +401,9 @@ body.light-theme .booking-card-attractive {
     inset 0 22px 34px  rgba(255,255,255,0.68),
     inset 0 -26px 40px rgba(105,135,205,0.30),
     inset 0 -3px 3px   rgba(255,255,255,0.70),
-    0 30px 60px rgba(90,120,170,0.26),
+    0 10px 18px rgba(80,110,165,0.18),
+    0 28px 48px rgba(80,110,165,0.26),
+    0 46px 84px rgba(60,95,155,0.34),
     0 0 28px rgba(120,165,255,0.16) !important;
 }
 
@@ -506,10 +510,19 @@ body.light-theme .text-\[\#ff8c00\] {
   color: #1e40af !important; /* High-contrast Cobalt Blue text */
 }
 
-/* Notification Panel overlay */
+/* Notification Panel overlay + nested detail boxes — soft light glass with a
+   real raised 3D shadow instead of a harsh black outline. */
 body.light-theme .bg-\[\#0f172a\] {
-  background-color: #ffffff !important;
-  border: 2px solid #0c1222 !important;
+  background: rgba(255, 255, 255, 0.74) !important;
+  color: #1e2a44 !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(22px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(175%) !important;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,255,255,0.95),
+    inset 0 -14px 26px rgba(96,124,178,0.12),
+    0 20px 48px rgba(70,100,160,0.24),
+    0 8px 18px rgba(70,100,160,0.14) !important;
 }
 
 /* ===========================================================================
@@ -544,8 +557,9 @@ body.light-theme .bg-\[\#111a31\]\/75 {
     inset 0 16px 26px rgba(255,255,255,0.60),    /* convex dome light     */
     inset 0 -20px 34px rgba(96,124,178,0.26),    /* curved bottom shade   */
     inset 0 -2px 2px  rgba(255,255,255,0.60),    /* bottom rim catch      */
-    0 20px 40px rgba(70,100,160,0.20),           /* soft elevation        */
-    0 8px 18px  rgba(70,100,160,0.12) !important;
+    0 8px 16px rgba(70,100,160,0.16),            /* close contact shadow  */
+    0 22px 40px rgba(70,100,160,0.24),           /* mid lift              */
+    0 40px 72px rgba(60,95,155,0.30) !important; /* deep 3D cast shadow   */
 }
 
 /* Soft nested glass panel (e.g. Nominate Another Passenger) — a light,
@@ -918,6 +932,69 @@ body.light-theme .border-\[\#1f2937\],
 body.light-theme .border-\[\#2c3e66\] {
   border-color: rgba(120, 145, 190, 0.28) !important;
 }
+
+/* ---------------------------------------------------------------------------
+   Plain (NO opacity suffix) dark slate surfaces that were never remapped.
+   These are the leftover "dark mode" bits: the round chevron toggle on
+   booking cards, small chips/badges, and dark input / text boxes where the
+   remapped-dark text became invisible on a dark fill. Turn them all light so
+   no black boxes remain and every word is readable. */
+body.light-theme .bg-slate-700,
+body.light-theme .bg-slate-800,
+body.light-theme .bg-slate-900,
+body.light-theme .bg-slate-950 {
+  background: rgba(255, 255, 255, 0.60) !important;
+  color: #1e2a44 !important;
+}
+
+/* Dark inputs / textareas / selects (plain dark fill) -> readable light well */
+body.light-theme input.bg-slate-950,
+body.light-theme input.bg-slate-900,
+body.light-theme input.bg-slate-800,
+body.light-theme textarea.bg-slate-950,
+body.light-theme textarea.bg-slate-900,
+body.light-theme textarea.bg-slate-800,
+body.light-theme select.bg-slate-950,
+body.light-theme select.bg-slate-900,
+body.light-theme select.bg-slate-800 {
+  background: rgba(255, 255, 255, 0.78) !important;
+  color: #0c1222 !important;
+  border-color: rgba(120, 145, 190, 0.35) !important;
+}
+body.light-theme input.bg-slate-950::placeholder,
+body.light-theme textarea.bg-slate-950::placeholder,
+body.light-theme input.bg-slate-900::placeholder,
+body.light-theme textarea.bg-slate-900::placeholder { color: #93a0b8 !important; }
+
+/* The round chevron / icon buttons on booking cards -> soft convex glass pill
+   instead of a dark navy circle. */
+body.light-theme .rounded-full.bg-slate-800,
+body.light-theme .rounded-lg.bg-slate-800 {
+  background: radial-gradient(130% 130% at 50% -20%,
+    rgba(255,255,255,0.96) 0%, rgba(234,242,255,0.78) 55%,
+    rgba(205,222,248,0.72) 100%) !important;
+  color: #1e293b !important;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,255,255,0.95),
+    inset 0 -4px 8px rgba(96,124,178,0.24),
+    0 3px 8px rgba(70,100,160,0.20) !important;
+}
+
+/* Hover states for those plain-dark buttons / rows */
+body.light-theme .hover\:bg-slate-700:hover,
+body.light-theme .hover\:bg-slate-800:hover,
+body.light-theme .group:hover .group-hover\:bg-slate-700 {
+  background: rgba(255, 255, 255, 0.82) !important;
+  color: #0c1222 !important;
+}
+
+/* Accent text that now sits on a light surface -> darker, legible shades */
+body.light-theme .text-emerald-300,
+body.light-theme .text-green-300 { color: #0f9d6a !important; }
+body.light-theme .text-amber-300,
+body.light-theme .text-amber-400,
+body.light-theme .text-yellow-300 { color: #b45309 !important; }
+body.light-theme .text-purple-300 { color: #7a3fd0 !important; }
 
 /* Dark translucent panel fills (slate 700-950) -> light translucent */
 body.light-theme .bg-slate-700\/80,
