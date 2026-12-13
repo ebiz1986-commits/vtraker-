@@ -274,13 +274,13 @@ body {
    Soft bright backdrop so the frosted glass has colour to refract.
    ============================================================ */
 body.light-theme {
-  color: #1e2a44 !important;
+  color: #1e1b4b !important;
   background:
-    radial-gradient(680px 520px at 6% 0%,   rgba(99,160,255,0.78), transparent 58%),
-    radial-gradient(640px 560px at 98% 6%,  rgba(168,132,255,0.70), transparent 60%),
-    radial-gradient(760px 640px at 88% 100%, rgba(78,210,200,0.62), transparent 58%),
-    radial-gradient(520px 480px at 18% 96%,  rgba(255,168,205,0.48), transparent 60%),
-    linear-gradient(160deg, #dbe7fb 0%, #e7edfa 45%, #d8ecf3 100%) !important;
+    radial-gradient(680px 520px at 6% 0%,    rgba(165,180,252,0.70), transparent 58%),
+    radial-gradient(640px 560px at 98% 6%,   rgba(129,140,248,0.55), transparent 60%),
+    radial-gradient(760px 640px at 88% 100%, rgba(199,202,235,0.66), transparent 58%),
+    radial-gradient(520px 480px at 18% 96%,  rgba(224,222,245,0.55), transparent 60%),
+    linear-gradient(160deg, #e8e9f6 0%, #e2e3f2 45%, #d6d8ec 100%) !important;
   background-attachment: fixed !important;
 }
 
@@ -1090,6 +1090,420 @@ body.light-theme [data-sonner-toast] {
     0 14px 36px rgba(90, 120, 170, 0.22) !important;
 }
 body.light-theme [data-sonner-toast] [data-description] { color: #5a6b88 !important; }
+
+/* ============================================================
+   LAVENDER FROSTED-GLASS SKIN  (global)
+   Re-skins every surface to the "Add Worker popup" look: a soft
+   translucent blurred panel with a periwinkle tint, glossy white rim,
+   pill fields with a periwinkle outline, round silver icon bubbles and a
+   violet-blue gradient primary pill. This block comes AFTER the earlier
+   blue light-theme rules (same selectors / specificity) so it wins by
+   source order, but BEFORE the a11y fallbacks so those still take over
+   for reduced-transparency / no-backdrop-filter users.
+   ============================================================ */
+
+/* Ink — deep indigo everywhere text sits on the frosted glass */
+body.light-theme,
+body.light-theme .text-white,
+body.light-theme .text-slate-100,
+body.light-theme .text-slate-200,
+body.light-theme .text-slate-300,
+body.light-theme h1,
+body.light-theme h2,
+body.light-theme h3,
+body.light-theme h4 { color: #1e1b4b !important; }
+body.light-theme .label { color: #312e81 !important; }
+
+/* Header — frosted lavender band */
+body.light-theme header {
+  background: rgba(232, 233, 246, 0.62) !important;
+  backdrop-filter: blur(26px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(170%) !important;
+  border-bottom: 1px solid rgba(99, 102, 241, 0.18) !important;
+  box-shadow: 0 6px 24px rgba(79, 70, 229, 0.14) !important;
+}
+
+/* ---- Frosted lavender panel surface: cards + every remapped panel ---- */
+body.light-theme .glass-card,
+body.light-theme .booking-card-attractive,
+body.light-theme .glass-soft,
+body.light-theme .bg-\[\#0f172a\],
+body.light-theme .bg-\[\#0f172a\]\/30,
+body.light-theme .bg-\[\#0f172a\]\/40,
+body.light-theme .bg-\[\#0f172a\]\/50,
+body.light-theme .bg-\[\#0f172a\]\/60,
+body.light-theme .bg-\[\#0d1425\]\/30,
+body.light-theme .bg-\[\#0d1425\]\/40,
+body.light-theme .bg-\[\#0d1425\]\/50,
+body.light-theme .bg-\[\#0d1425\]\/60,
+body.light-theme .bg-\[\#0a0f1c\]\/30,
+body.light-theme .bg-\[\#090e1a\]\/85,
+body.light-theme .bg-\[\#111a31\]\/75 {
+  background-color: transparent !important;
+  background-image:
+    radial-gradient(120% 60% at 0% 0%, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(90% 70% at 100% 100%, rgba(129, 140, 248, 0.22) 0%, rgba(129, 140, 248, 0) 60%),
+    linear-gradient(160deg, rgba(232, 233, 246, 0.86) 0%, rgba(214, 216, 236, 0.78) 55%, rgba(200, 203, 228, 0.82) 100%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(170%) !important;
+  backdrop-filter: blur(28px) saturate(170%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+  border-radius: 28px !important;
+  color: #1e1b4b !important;
+  box-shadow:
+    0 34px 70px -18px rgba(30, 27, 75, 0.42),
+    0 12px 28px -10px rgba(30, 27, 75, 0.20),
+    inset 0 2px 2px rgba(255, 255, 255, 0.95),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    inset 0 -6px 14px rgba(99, 102, 241, 0.10) !important;
+}
+body.light-theme .glass-card:hover,
+body.light-theme .booking-card-attractive:hover {
+  transform: translateY(-3px) !important;
+  box-shadow:
+    0 44px 84px -18px rgba(30, 27, 75, 0.46),
+    0 16px 34px -10px rgba(30, 27, 75, 0.24),
+    inset 0 2px 2px rgba(255, 255, 255, 0.95),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.40),
+    inset 0 -6px 14px rgba(99, 102, 241, 0.12) !important;
+}
+/* soften the white dome so the lavender tint reads through */
+body.light-theme .glass-card::before {
+  background:
+    radial-gradient(120% 70% at 30% -12%,
+      rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0.22) 26%, rgba(255, 255, 255, 0) 52%) !important;
+}
+body.light-theme .glass-card::after {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    inset 0 0 26px rgba(129, 140, 248, 0.10) !important;
+}
+
+/* ---- Pill fields with a periwinkle outline (every input / select / textarea) ---- */
+body.light-theme .input-field,
+body.light-theme input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.light-theme select,
+body.light-theme textarea {
+  border-radius: 9999px !important;
+  background-color: rgba(255, 255, 255, 0.82) !important;
+  background-image: none !important;
+  border: 1.5px solid rgba(129, 140, 248, 0.75) !important;
+  color: #1e1b4b !important;
+  font-weight: 700 !important;
+  box-shadow:
+    0 2px 6px -2px rgba(79, 70, 229, 0.18),
+    inset 0 1.5px 2px rgba(30, 27, 75, 0.05) !important;
+}
+body.light-theme textarea { border-radius: 18px !important; }
+body.light-theme .input-field:hover,
+body.light-theme input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):hover,
+body.light-theme select:hover,
+body.light-theme textarea:hover { border-color: rgba(99, 102, 241, 0.95) !important; }
+body.light-theme .input-field:focus,
+body.light-theme input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+body.light-theme select:focus,
+body.light-theme textarea:focus {
+  outline: none !important;
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-color: #6366f1 !important;
+  box-shadow:
+    0 0 0 3px rgba(129, 140, 248, 0.28),
+    inset 0 1.5px 2px rgba(30, 27, 75, 0.05) !important;
+}
+body.light-theme .input-field::placeholder,
+body.light-theme input::placeholder,
+body.light-theme textarea::placeholder { color: #7c7fa6 !important; }
+body.light-theme select option { background-color: #ffffff !important; color: #1e1b4b !important; font-weight: 700 !important; }
+
+/* ---- Primary pill: violet-blue gradient (the chat "send" button) ---- */
+body.light-theme .btn-primary,
+body.light-theme button.bg-\[\#ff9900\]:not(.btn-primary),
+body.light-theme button.bg-blue-600,
+body.light-theme button.bg-blue-700,
+body.light-theme button.bg-sky-600,
+body.light-theme button.bg-sky-500,
+body.light-theme button.bg-purple-600 {
+  background: radial-gradient(circle at 30% 20%, #a5b4fc 0%, #818cf8 35%, #6366f1 70%, #4f46e5 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+  border-radius: 9999px !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 1px rgba(30, 27, 75, 0.35) !important;
+  box-shadow:
+    0 8px 18px -6px rgba(79, 70, 229, 0.58),
+    inset 0 2px 2px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 5px rgba(49, 46, 129, 0.35) !important;
+}
+body.light-theme .btn-primary svg,
+body.light-theme button.bg-blue-600 svg,
+body.light-theme button.bg-purple-600 svg,
+body.light-theme button.bg-sky-600 svg { color: #ffffff !important; }
+body.light-theme .btn-primary:hover:not(:disabled),
+body.light-theme button.bg-\[\#ff9900\]:not(.btn-primary):hover,
+body.light-theme button.bg-blue-600:hover,
+body.light-theme button.bg-blue-700:hover,
+body.light-theme button.bg-sky-600:hover,
+body.light-theme button.bg-sky-500:hover,
+body.light-theme button.bg-purple-600:hover {
+  filter: brightness(1.06) !important;
+  transform: translateY(-1px) !important;
+}
+body.light-theme .btn-primary:disabled {
+  opacity: 0.55 !important;
+  filter: saturate(0.6) !important;
+  cursor: not-allowed !important;
+}
+
+/* ---- Round silver icon bubbles (small square/round neutral icon buttons) ---- */
+body.light-theme .rounded-full.bg-slate-800,
+body.light-theme .rounded-lg.bg-slate-800,
+body.light-theme .rounded-full.bg-slate-700,
+body.light-theme .rounded-lg.bg-slate-700 {
+  background: radial-gradient(circle at 32% 26%, #ffffff 0%, #eef0f8 48%, #c7cadf 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+  color: #4b4f7a !important;
+  box-shadow:
+    0 5px 12px -3px rgba(30, 27, 75, 0.28),
+    inset 0 1.5px 1.5px #ffffff,
+    inset 0 -2px 3px rgba(30, 27, 75, 0.14) !important;
+}
+
+/* ---- Accent text: blues / sky / cobalt remaps -> indigo ---- */
+body.light-theme .text-blue-300,
+body.light-theme .text-blue-400,
+body.light-theme .text-blue-200,
+body.light-theme .text-sky-200,
+body.light-theme .text-sky-300,
+body.light-theme .text-sky-400,
+body.light-theme .text-\[\#38bdf8\],
+body.light-theme .text-orange-400,
+body.light-theme .text-\[\#ff8c00\] { color: #4338ca !important; }
+
+/* ---- Blue accent tints / borders / dots -> periwinkle-indigo ---- */
+body.light-theme .bg-blue-500\/5,
+body.light-theme .bg-blue-500\/10,
+body.light-theme .bg-blue-500\/20,
+body.light-theme .bg-blue-500\/30,
+body.light-theme .bg-blue-600\/10,
+body.light-theme .bg-blue-600\/20,
+body.light-theme .bg-sky-500\/10,
+body.light-theme .bg-sky-500\/20 { background: rgba(129, 140, 248, 0.16) !important; }
+body.light-theme .border-blue-400\/40,
+body.light-theme .border-blue-500,
+body.light-theme .border-blue-500\/30,
+body.light-theme .border-blue-500\/50,
+body.light-theme .border-sky-400\/90,
+body.light-theme .border-sky-500 { border-color: rgba(129, 140, 248, 0.70) !important; }
+body.light-theme .bg-blue-400,
+body.light-theme .bg-blue-500,
+body.light-theme .bg-sky-400,
+body.light-theme .bg-sky-500 { background-color: #6366f1 !important; }
+
+/* ---- Toasts (sonner) -> frosted lavender ---- */
+body.light-theme [data-sonner-toast] {
+  background: linear-gradient(160deg, rgba(232, 233, 246, 0.92), rgba(214, 216, 236, 0.84)) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.90) !important;
+  color: #1e1b4b !important;
+  box-shadow:
+    0 22px 50px -16px rgba(30, 27, 75, 0.42),
+    inset 0 2px 2px rgba(255, 255, 255, 0.92) !important;
+}
+body.light-theme [data-sonner-toast] [data-description] { color: #4b4f7a !important; }
+
+/* ============================================================
+   ADD WORKER POPUP + USER MANUAL  (scoped .aw-glass / .um-*)
+   Verbatim surface from the uploaded design, so those components
+   match the rest of the app when they are used.
+   ============================================================ */
+.aw-glass-backdrop.aw-glass-backdrop { background: rgba(15, 23, 42, 0.38) !important; }
+
+.aw-glass.aw-glass {
+  position: relative;
+  color: #1e1b4b;
+  background-color: transparent !important;
+  background-image:
+    radial-gradient(120% 60% at 0% 0%, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(90% 70% at 100% 100%, rgba(129, 140, 248, 0.22) 0%, rgba(129, 140, 248, 0) 60%),
+    linear-gradient(160deg, rgba(232, 233, 246, 0.80) 0%, rgba(214, 216, 236, 0.70) 55%, rgba(200, 203, 228, 0.74) 100%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(170%) !important;
+  backdrop-filter: blur(28px) saturate(170%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+  border-radius: 30px !important;
+  box-shadow:
+    0 34px 70px -18px rgba(30, 27, 75, 0.45),
+    0 12px 28px -10px rgba(30, 27, 75, 0.22),
+    inset 0 2px 2px rgba(255, 255, 255, 0.95),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    inset 0 -6px 14px rgba(99, 102, 241, 0.10) !important;
+}
+.aw-glass .aw-glass-head { border-bottom: 1px solid rgba(99, 102, 241, 0.16); }
+.aw-glass .aw-glass-foot { border-top: 1px solid rgba(99, 102, 241, 0.16); }
+.aw-glass div[class*="border-charcoal-800"] { border-color: rgba(99, 102, 241, 0.16) !important; }
+.aw-glass .aw-glass-title,
+.aw-glass .aw-glass-title h3 { color: #1e1b4b !important; letter-spacing: 0.01em; }
+.aw-glass .aw-glass-title svg { color: #6366f1 !important; }
+.aw-glass label { color: #312e81 !important; }
+
+.aw-glass button.aw-glass-icon.aw-glass-icon {
+  width: 32px; height: 32px; padding: 0 !important;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 9999px !important;
+  background: radial-gradient(circle at 32% 26%, #ffffff 0%, #eef0f8 48%, #c7cadf 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow:
+    0 5px 12px -3px rgba(30, 27, 75, 0.30),
+    inset 0 1.5px 1.5px #ffffff,
+    inset 0 -2px 3px rgba(30, 27, 75, 0.14) !important;
+  color: #4b4f7a !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+.aw-glass button.aw-glass-icon.aw-glass-icon svg { color: #4b4f7a !important; }
+.aw-glass button.aw-glass-icon.aw-glass-icon:hover { transform: scale(1.06); }
+.aw-glass button.aw-glass-icon.aw-glass-icon:hover svg { color: #4f46e5 !important; }
+
+.aw-glass input:not([type="checkbox"]):not([type="radio"]),
+.aw-glass select,
+.aw-glass textarea {
+  border-radius: 9999px !important;
+  background-color: rgba(255, 255, 255, 0.78) !important;
+  border: 1.5px solid rgba(129, 140, 248, 0.75) !important;
+  color: #1e1b4b !important;
+  box-shadow:
+    0 2px 6px -2px rgba(79, 70, 229, 0.18),
+    inset 0 1.5px 2px rgba(30, 27, 75, 0.05) !important;
+  padding-left: 14px !important;
+  padding-right: 14px !important;
+}
+.aw-glass textarea { border-radius: 18px !important; }
+.aw-glass input:not([type="checkbox"]):not([type="radio"]):hover,
+.aw-glass select:hover,
+.aw-glass textarea:hover { border-color: rgba(99, 102, 241, 0.95) !important; }
+.aw-glass input:not([type="checkbox"]):not([type="radio"]):focus,
+.aw-glass select:focus,
+.aw-glass textarea:focus {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-color: #6366f1 !important;
+  box-shadow:
+    0 0 0 3px rgba(129, 140, 248, 0.28),
+    inset 0 1.5px 2px rgba(30, 27, 75, 0.05) !important;
+}
+.aw-glass input::placeholder,
+.aw-glass textarea::placeholder { color: #7c7fa6 !important; }
+
+.aw-glass button { border-radius: 9999px !important; }
+
+.aw-glass button.aw-glass-secondary.aw-glass-secondary {
+  background: linear-gradient(180deg, #ffffff 0%, #eceef8 60%, #d9dcee 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+  color: #3f4270 !important;
+  box-shadow:
+    0 5px 12px -4px rgba(30, 27, 75, 0.28),
+    inset 0 1.5px 1px #ffffff,
+    inset 0 -2px 3px rgba(30, 27, 75, 0.10) !important;
+}
+.aw-glass button.aw-glass-secondary.aw-glass-secondary:hover:not(:disabled) { color: #4f46e5 !important; }
+
+.aw-glass button.aw-glass-primary.aw-glass-primary {
+  background: radial-gradient(circle at 30% 20%, #a5b4fc 0%, #818cf8 35%, #6366f1 70%, #4f46e5 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 1px rgba(30, 27, 75, 0.35);
+  box-shadow:
+    0 8px 18px -6px rgba(79, 70, 229, 0.60),
+    inset 0 2px 2px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 5px rgba(49, 46, 129, 0.35) !important;
+}
+.aw-glass button.aw-glass-primary.aw-glass-primary svg,
+.aw-glass button.aw-glass-primary.aw-glass-primary span { color: #ffffff !important; }
+.aw-glass button.aw-glass-primary.aw-glass-primary:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+.aw-glass button.aw-glass-primary.aw-glass-primary:disabled { opacity: 0.55 !important; filter: saturate(0.6); cursor: not-allowed !important; }
+
+.aw-glass label,
+.aw-glass label span:not([class*="text-rose"]),
+.aw-glass p,
+.aw-glass p span,
+.aw-glass h3 { color: #000000 !important; font-weight: 800 !important; }
+.aw-glass label { font-size: 11.5px !important; letter-spacing: 0.02em; }
+.aw-glass input:not([type="checkbox"]):not([type="radio"]),
+.aw-glass select,
+.aw-glass textarea { color: #000000 !important; font-weight: 800 !important; }
+.aw-glass select option { color: #000000 !important; font-weight: 700 !important; }
+.aw-glass input::placeholder,
+.aw-glass textarea::placeholder { color: #374151 !important; font-weight: 600 !important; }
+.aw-glass input[type="date"]::-webkit-datetime-edit { color: #000000; font-weight: 800; }
+.aw-glass button:not(.aw-glass-primary):not(.aw-glass-icon),
+.aw-glass button:not(.aw-glass-primary):not(.aw-glass-icon) span { color: #000000 !important; font-weight: 800 !important; }
+.aw-glass .aw-glass-title.aw-glass-title h3 { color: #000000 !important; font-weight: 800 !important; }
+.aw-glass button.aw-glass-primary.aw-glass-primary:disabled { opacity: 0.8 !important; }
+
+.um-fab.um-fab {
+  position: fixed !important;
+  left: 16px !important;
+  bottom: 16px !important;
+  z-index: 9998 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px 16px !important;
+  border-radius: 9999px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em !important;
+  color: #ffffff !important;
+  cursor: pointer !important;
+  text-shadow: 0 1px 1px rgba(30, 27, 75, 0.35) !important;
+  background: radial-gradient(circle at 30% 20%, #a5b4fc 0%, #818cf8 35%, #6366f1 70%, #4f46e5 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+  backdrop-filter: blur(14px) saturate(160%) !important;
+  box-shadow:
+    0 10px 24px -8px rgba(79, 70, 229, 0.65),
+    inset 0 2px 2px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 5px rgba(49, 46, 129, 0.35) !important;
+  transition: transform 0.15s ease, filter 0.15s ease !important;
+}
+.um-fab.um-fab svg,
+.um-fab.um-fab span { color: #ffffff !important; }
+.um-fab.um-fab:hover { transform: translateY(-2px) !important; filter: brightness(1.07) !important; }
+.um-fab.um-fab:focus-visible { outline: 3px solid rgba(129, 140, 248, 0.55) !important; outline-offset: 2px !important; }
+@media (max-width: 640px) {
+  .um-fab.um-fab { padding: 11px !important; left: 12px !important; bottom: 12px !important; }
+  .um-fab .um-fab-label { display: none !important; }
+}
+@media print { .um-fab { display: none !important; } }
+
+.aw-glass.um-panel { height: min(88vh, 900px); }
+.aw-glass .um-sub { color: #4b4f7a !important; }
+.aw-glass .um-frame-wrap {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1.5px solid rgba(129, 140, 248, 0.55);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1.5px 3px rgba(30, 27, 75, 0.08);
+}
+.aw-glass .um-frame { width: 100%; height: 100%; border: 0; display: block; }
+.aw-glass a.um-btn { border-radius: 9999px; text-decoration: none; transition: transform 0.15s ease, filter 0.15s ease; }
+.aw-glass a.um-btn-secondary {
+  background: linear-gradient(180deg, #ffffff 0%, #eceef8 60%, #d9dcee 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  color: #3f4270;
+  box-shadow:
+    0 5px 12px -4px rgba(30, 27, 75, 0.28),
+    inset 0 1.5px 1px #ffffff,
+    inset 0 -2px 3px rgba(30, 27, 75, 0.10);
+}
+.aw-glass a.um-btn-secondary:hover { color: #4f46e5; }
+.aw-glass a.um-btn-primary {
+  background: radial-gradient(circle at 30% 20%, #a5b4fc 0%, #818cf8 35%, #6366f1 70%, #4f46e5 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  color: #ffffff;
+  text-shadow: 0 1px 1px rgba(30, 27, 75, 0.35);
+  box-shadow:
+    0 8px 18px -6px rgba(79, 70, 229, 0.60),
+    inset 0 2px 2px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 5px rgba(49, 46, 129, 0.35);
+}
+.aw-glass a.um-btn-primary svg, .aw-glass a.um-btn-primary span { color: #ffffff; }
+.aw-glass a.um-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
 
 /* ============================================================
    Liquid Glass — accessibility & performance fallbacks
