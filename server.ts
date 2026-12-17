@@ -4,7 +4,11 @@ import path from "path";
 import http from "http";
 import fs from "fs";
 // @ts-ignore
+import admin from "firebase-admin";
+// @ts-ignore
 import { sendSms, bookingMsg } from "./server/sms.js";
+// @ts-ignore
+import { ACTIVE_STATUSES, keyMatches, buildNotificationsPayload } from "./server/notifications.js";
 
 // Firebase project details, used to verify callers and read their role
 let firebaseConfig: any = {};
@@ -12,6 +16,64 @@ try {
   firebaseConfig = JSON.parse(fs.readFileSync(path.join(process.cwd(), "firebase-applet-config.json"), "utf8"));
 } catch (err) {
   console.warn("Notice: Firebase config not loaded:", err);
+}
+
+// Lazily initialise the Firebase Admin SDK for server-side, read-only Firestore
+// access (used only by /api/admin/notifications). Credentials come from, in order:
+//   1. FIREBASE_SERVICE_ACCOUNT  — a service-account JSON string, or
+//   2. Application Default Credentials (the Cloud Run service account).
+// The project id falls back to firebase-applet-config.json.
+let _adminDb: admin.firestore.Firestore | null = null;
+function getAdminDb(): admin.firestore.Firestore {
+  if (_adminDb) return _adminDb;
+  if (!admin.apps.length) {
+    const projectId = firebaseConfig.projectId;
+    const saJson = process.env.FIREBASE_SERVICE_ACCOUNT || process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
+    if (saJson) {
+      const creds = JSON.parse(saJson);
+      admin.initializeApp({
+        credential: admin.credential.cert(creds),
+        projectId: creds.project_id || projectId,
+      });
+    } else {
+      admin.initializeApp({ projectId });
+    }
+  }
+  _adminDb = admin.firestore();
+  return _adminDb;
+}
+
+// Gather the data the notifications endpoint needs, read-only. Three small
+// reads: active trips (summary), recently-touched trips (events), and the
+// count of available vehicles.
+async function gatherNotifications() {
+  const db = getAdminDb();
+  const nowMs = Date.now();
+  const cutoff = admin.firestore.Timestamp.fromMillis(nowMs - 48 * 60 * 60 * 1000);
+
+  const docData = (snap: FirebaseFirestore.QuerySnapshot) =>
+    snap.docs.map((d) => ({ id: d.id, ...(d.data() as any) }));
+
+  const [activeSnap, byUpdated, byCreated, vehiclesSnap] = await Promise.all([
+    db.collection("trips").where("status", "in", ACTIVE_STATUSES).get(),
+    db.collection("trips").where("updatedAt", ">=", cutoff).get().catch(() => null),
+    db.collection("trips").where("createdAt", ">=", cutoff).get().catch(() => null),
+    db.collection("vehicles").where("status", "==", "available").get(),
+  ]);
+
+  // Merge the two recent-trip queries by id (a trip can match both).
+  const recentById = new Map<string, any>();
+  for (const snap of [byUpdated, byCreated]) {
+    if (!snap) continue;
+    for (const d of snap.docs) recentById.set(d.id, { id: d.id, ...(d.data() as any) });
+  }
+
+  return buildNotificationsPayload({
+    activeTrips: docData(activeSnap),
+    recentTrips: [...recentById.values()],
+    vehiclesAvailable: vehiclesSnap.size,
+    nowMs,
+  });
 }
 
 // Returns the caller's uid if the Firebase ID token is valid, otherwise null
@@ -100,6 +162,40 @@ async function startServer() {
       console.error("SMS failed:", err?.message || err);
       return res.status(500).json({ ok: false, error: err?.message || "SMS sending failed" });
     }
+  });
+
+  // Read-only notifications feed for the desktop alert assistant.
+  // Authenticated with a shared secret in the X-API-Key header (never the URL,
+  // never logged). Reads Firestore only — no writes, updates or deletes.
+  app.get("/api/admin/notifications", async (req, res) => {
+    res.setHeader("Cache-Control", "no-store");
+    res.setHeader("Content-Type", "application/json");
+
+    const expected = process.env.NOTIFICATIONS_API_KEY;
+    if (!expected) {
+      return res.status(503).json({ error: "not configured" });
+    }
+
+    const provided = req.header("X-API-Key") || "";
+    if (!keyMatches(provided, expected)) {
+      return res.status(401).json({ error: "unauthorized" });
+    }
+
+    try {
+      const payload = await gatherNotifications();
+      return res.status(200).json(payload);
+    } catch (err: any) {
+      console.error("Notifications failed:", err?.message || err);
+      return res.status(500).json({ error: "internal error" });
+    }
+  });
+
+  // Only GET is allowed on the notifications endpoint.
+  app.all("/api/admin/notifications", (_req, res) => {
+    res.setHeader("Cache-Control", "no-store");
+    res.setHeader("Content-Type", "application/json");
+    res.setHeader("Allow", "GET");
+    return res.status(405).json({ error: "method not allowed" });
   });
 
   // Determine if we are running in development mode (e.g. via dev script or typescript server directly)
