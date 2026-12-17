@@ -501,31 +501,64 @@ export const NotificationProvider = ({ children }: { children: React.ReactNode }
 
       {/* Loud Alert Pop-up Modal Banner Overlay */}
       {activeAlert && (
-        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[calc(100%-24px)] max-w-lg px-2 animate-in fade-in slide-in-from-top-6 duration-300">
-          <div className="relative overflow-hidden rounded-2xl bg-[#0a0f1d]/95 border border-amber-500/60 p-4 sm:p-5 shadow-[0_20px_60px_rgba(0,0,0,0.8),0_0_40px_rgba(223,149,20,0.35)] backdrop-blur-2xl text-white">
-            {/* Top flashing glow border pulse */}
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-500 animate-pulse" />
+        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[calc(100%-24px)] max-w-lg px-2 animate-in fade-in zoom-in-95 slide-in-from-top-6 duration-500">
+          {/* 3D liquid-glass bubble */}
+          <div
+            className="group relative overflow-hidden rounded-[2rem] p-4 sm:p-5 text-slate-800 backdrop-blur-2xl backdrop-saturate-150"
+            style={{
+              background:
+                'linear-gradient(135deg, rgba(255,255,255,0.65) 0%, rgba(243,238,255,0.45) 45%, rgba(255,241,214,0.5) 100%)',
+              border: '1px solid rgba(255,255,255,0.75)',
+              boxShadow:
+                '0 24px 60px -12px rgba(76,52,120,0.45), 0 8px 24px rgba(223,149,20,0.28), inset 0 1px 1px rgba(255,255,255,0.9), inset 0 -18px 36px -18px rgba(120,90,180,0.35)',
+            }}
+          >
+            {/* glossy specular top highlight */}
+            <div
+              className="pointer-events-none absolute -top-10 left-1/2 h-24 w-[140%] -translate-x-1/2 rounded-[100%] opacity-80"
+              style={{ background: 'linear-gradient(to bottom, rgba(255,255,255,0.9), rgba(255,255,255,0))' }}
+            />
+            {/* floating liquid blobs */}
+            <div className="pointer-events-none absolute -right-8 -bottom-10 h-32 w-32 rounded-full bg-amber-300/40 blur-2xl animate-pulse" />
+            <div className="pointer-events-none absolute -left-10 -top-6 h-28 w-28 rounded-full bg-violet-400/30 blur-2xl" />
+            {/* iridescent rim light */}
+            <div className="pointer-events-none absolute inset-0 rounded-[2rem] ring-1 ring-inset ring-white/50" />
 
-            <div className="flex items-start gap-3.5">
-              <div className="p-2.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 shrink-0 animate-bounce">
-                <BellRing className="w-6 h-6" />
+            <div className="relative flex items-start gap-3.5">
+              {/* glossy bubble icon */}
+              <div
+                className="relative shrink-0 rounded-2xl p-2.5 text-amber-600 animate-bounce"
+                style={{
+                  background: 'linear-gradient(145deg, rgba(255,255,255,0.85), rgba(255,224,160,0.6))',
+                  boxShadow: '0 6px 14px rgba(223,149,20,0.4), inset 0 1px 2px rgba(255,255,255,0.95), inset 0 -4px 8px rgba(200,140,20,0.3)',
+                  border: '1px solid rgba(255,255,255,0.8)',
+                }}
+              >
+                <BellRing className="w-6 h-6 drop-shadow-sm" />
               </div>
 
               <div className="flex-1 min-w-0 pr-6">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1">
-                    <Volume2 className="w-3 h-3 text-amber-400 animate-pulse" />
+                  <span
+                    className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full text-amber-700 flex items-center gap-1"
+                    style={{
+                      background: 'linear-gradient(145deg, rgba(255,255,255,0.8), rgba(255,220,150,0.55))',
+                      border: '1px solid rgba(255,255,255,0.8)',
+                      boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.9), 0 2px 6px rgba(223,149,20,0.25)',
+                    }}
+                  >
+                    <Volume2 className="w-3 h-3 text-amber-600 animate-pulse" />
                     LOUD ALERT
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono">
+                  <span className="text-[10px] text-slate-500 font-mono">
                     {new Date(activeAlert.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
                   </span>
                 </div>
 
-                <h4 className="text-sm sm:text-base font-extrabold text-white tracking-wide leading-tight mb-1">
+                <h4 className="text-sm sm:text-base font-extrabold text-slate-900 tracking-wide leading-tight mb-1 drop-shadow-sm">
                   {activeAlert.title}
                 </h4>
-                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-medium">
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
                   {activeAlert.description}
                 </p>
 
@@ -535,7 +568,12 @@ export const NotificationProvider = ({ children }: { children: React.ReactNode }
                     onClick={() => {
                       playNotificationSound(soundPreset);
                     }}
-                    className="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1.5 rounded-full text-amber-700 text-xs font-bold transition-all hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-1.5 cursor-pointer"
+                    style={{
+                      background: 'linear-gradient(145deg, rgba(255,255,255,0.85), rgba(255,220,150,0.55))',
+                      border: '1px solid rgba(255,255,255,0.8)',
+                      boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.95), 0 4px 10px rgba(223,149,20,0.3)',
+                    }}
                   >
                     <Volume2 className="w-3.5 h-3.5" />
                     Replay Sound 🔊
@@ -543,9 +581,14 @@ export const NotificationProvider = ({ children }: { children: React.ReactNode }
 
                   <button
                     onClick={dismissAlert}
-                    className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold transition-all flex items-center gap-1 ml-auto cursor-pointer"
+                    className="px-3 py-1.5 rounded-full text-slate-700 text-xs font-bold transition-all hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-1 ml-auto cursor-pointer"
+                    style={{
+                      background: 'linear-gradient(145deg, rgba(255,255,255,0.8), rgba(235,228,250,0.55))',
+                      border: '1px solid rgba(255,255,255,0.8)',
+                      boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.95), 0 4px 10px rgba(120,90,180,0.25)',
+                    }}
                   >
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <Check className="w-3.5 h-3.5 text-emerald-600" />
                     Dismiss
                   </button>
                 </div>
@@ -553,7 +596,12 @@ export const NotificationProvider = ({ children }: { children: React.ReactNode }
 
               <button
                 onClick={dismissAlert}
-                className="absolute top-3 right-3 p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-slate-400 hover:text-white transition-colors cursor-pointer"
+                className="absolute -top-1 -right-1 p-1.5 rounded-full text-slate-500 hover:text-slate-800 transition-all hover:scale-110 cursor-pointer"
+                style={{
+                  background: 'linear-gradient(145deg, rgba(255,255,255,0.85), rgba(235,228,250,0.5))',
+                  border: '1px solid rgba(255,255,255,0.8)',
+                  boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.95), 0 2px 6px rgba(120,90,180,0.3)',
+                }}
                 title="Close Alert"
               >
                 <X className="w-4 h-4" />
