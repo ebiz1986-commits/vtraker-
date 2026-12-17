@@ -502,30 +502,38 @@ export const NotificationProvider = ({ children }: { children: React.ReactNode }
       {/* Loud Alert Pop-up Modal Banner Overlay */}
       {activeAlert && (
         <div className="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[calc(100%-24px)] max-w-lg px-2 animate-in fade-in slide-in-from-top-6 duration-300">
-          <div className="relative overflow-hidden rounded-2xl bg-[#0a0f1d]/95 border border-amber-500/60 p-4 sm:p-5 shadow-[0_20px_60px_rgba(0,0,0,0.8),0_0_40px_rgba(223,149,20,0.35)] backdrop-blur-2xl text-white">
-            {/* Top flashing glow border pulse */}
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-500 animate-pulse" />
+          <div className="relative overflow-hidden rounded-[28px] p-4 sm:p-5 text-slate-900 bg-gradient-to-br from-violet-200/70 via-white/45 to-amber-200/70 border border-white/60 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_10px_20px_-6px_rgba(76,29,149,0.28),0_28px_64px_-12px_rgba(217,119,6,0.4),inset_0_1px_0_rgba(255,255,255,0.9),inset_0_-14px_34px_-14px_rgba(124,58,237,0.3)]">
+            {/* Soft blurred colour blobs floating inside the glass */}
+            <div className="pointer-events-none absolute -top-10 -left-8 w-40 h-40 rounded-full bg-violet-400/50 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-12 -right-6 w-48 h-48 rounded-full bg-amber-300/55 blur-3xl" />
+            <div className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 w-28 h-28 rounded-full bg-fuchsia-300/40 blur-2xl" />
 
-            <div className="flex items-start gap-3.5">
-              <div className="p-2.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 shrink-0 animate-bounce">
+            {/* Specular highlight — glossy sheen across the top of the bubble */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 rounded-t-[28px] bg-gradient-to-b from-white/70 via-white/10 to-transparent" />
+            <div className="pointer-events-none absolute -top-2 left-6 right-10 h-8 rounded-full bg-white/60 blur-md" />
+            {/* Thin glossy rim light */}
+            <div className="pointer-events-none absolute top-0 left-5 right-5 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent animate-pulse" />
+
+            <div className="relative flex items-start gap-3.5">
+              <div className="p-2.5 rounded-2xl shrink-0 animate-bounce text-violet-700 bg-gradient-to-br from-white/85 to-violet-200/60 border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_6px_16px_-4px_rgba(124,58,237,0.5)]">
                 <BellRing className="w-6 h-6" />
               </div>
 
               <div className="flex-1 min-w-0 pr-6">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1">
-                    <Volume2 className="w-3 h-3 text-amber-400 animate-pulse" />
+                  <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full flex items-center gap-1 text-amber-900 bg-gradient-to-r from-amber-200/85 to-amber-100/60 border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
+                    <Volume2 className="w-3 h-3 text-amber-600 animate-pulse" />
                     LOUD ALERT
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono">
+                  <span className="text-[10px] text-violet-500/80 font-mono">
                     {new Date(activeAlert.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
                   </span>
                 </div>
 
-                <h4 className="text-sm sm:text-base font-extrabold text-white tracking-wide leading-tight mb-1">
+                <h4 className="text-sm sm:text-base font-extrabold text-slate-900 tracking-wide leading-tight mb-1 drop-shadow-[0_1px_0_rgba(255,255,255,0.6)]">
                   {activeAlert.title}
                 </h4>
-                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-medium">
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
                   {activeAlert.description}
                 </p>
 
@@ -535,7 +543,7 @@ export const NotificationProvider = ({ children }: { children: React.ReactNode }
                     onClick={() => {
                       playNotificationSound(soundPreset);
                     }}
-                    className="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-full text-amber-900 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer bg-gradient-to-b from-amber-200/90 to-amber-300/70 border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_4px_12px_-2px_rgba(217,119,6,0.5)] hover:from-amber-200 hover:to-amber-300 active:translate-y-px"
                   >
                     <Volume2 className="w-3.5 h-3.5" />
                     Replay Sound 🔊
@@ -543,9 +551,9 @@ export const NotificationProvider = ({ children }: { children: React.ReactNode }
 
                   <button
                     onClick={dismissAlert}
-                    className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold transition-all flex items-center gap-1 ml-auto cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-full text-violet-900 text-xs font-bold transition-all flex items-center gap-1 ml-auto cursor-pointer bg-gradient-to-b from-white/85 to-violet-200/60 border border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_4px_12px_-2px_rgba(124,58,237,0.4)] hover:from-white hover:to-violet-200 active:translate-y-px"
                   >
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <Check className="w-3.5 h-3.5 text-emerald-600" />
                     Dismiss
                   </button>
                 </div>
@@ -553,7 +561,7 @@ export const NotificationProvider = ({ children }: { children: React.ReactNode }
 
               <button
                 onClick={dismissAlert}
-                className="absolute top-3 right-3 p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-slate-400 hover:text-white transition-colors cursor-pointer"
+                className="absolute top-2.5 right-2.5 p-1.5 rounded-full text-violet-500 hover:text-violet-900 transition-colors cursor-pointer bg-white/50 hover:bg-white/80 border border-white/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]"
                 title="Close Alert"
               >
                 <X className="w-4 h-4" />
