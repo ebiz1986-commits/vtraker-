@@ -29,6 +29,15 @@ test("keyMatches rejects wrong length, missing, and empty keys", () => {
   assert.equal(keyMatches(null, null), false);
 });
 
+test("keyMatches ignores surrounding whitespace on either side", () => {
+  assert.equal(keyMatches("s3cret-key\n", "s3cret-key"), true); // trailing newline from env paste
+  assert.equal(keyMatches("s3cret-key", "s3cret-key\n"), true);
+  assert.equal(keyMatches("  s3cret-key  ", "s3cret-key"), true);
+  assert.equal(keyMatches("s3cret-key", " s3cret-key\t"), true);
+  assert.equal(keyMatches("   ", "s3cret-key"), false); // whitespace-only is still wrong
+  assert.equal(keyMatches("s3cret-key", "   "), false); // trims to empty => unconfigured
+});
+
 // --- Status -> summary mapping -------------------------------------------
 
 test("summarize maps every status to the right bucket", () => {

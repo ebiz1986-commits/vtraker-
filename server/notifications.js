@@ -47,13 +47,18 @@ const MAX_MESSAGE_LEN = 140;
 
 // --- Auth -----------------------------------------------------------------
 
-// Constant-time comparison of two API keys. Returns false (without leaking
-// timing) when either value is missing or lengths differ.
+// Constant-time comparison of two API keys. Surrounding whitespace (spaces,
+// tabs, trailing newlines — common when a key is pasted into a host env var)
+// is stripped from both sides first, so a stray newline no longer causes a
+// silent 401. Returns false (without leaking timing) when either value is
+// missing or, after trimming, the lengths differ.
 export function keyMatches(provided, expected) {
   if (typeof provided !== "string" || typeof expected !== "string") return false;
-  if (expected.length === 0) return false;
-  const a = Buffer.from(provided, "utf8");
-  const b = Buffer.from(expected, "utf8");
+  const p = provided.trim();
+  const e = expected.trim();
+  if (e.length === 0) return false;
+  const a = Buffer.from(p, "utf8");
+  const b = Buffer.from(e, "utf8");
   if (a.length !== b.length) return false;
   return crypto.timingSafeEqual(a, b);
 }
